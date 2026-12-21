@@ -107,6 +107,14 @@ CUSTOM_CSS = """
         font-weight: 800;
         margin: 1.1rem 0 0.5rem 0;
     }
+    @media (max-width: 768px) {
+        .sentify-hero { padding: 1.15rem 1.2rem; border-radius: 12px; }
+        .sentify-hero h1 { font-size: 1.45rem; }
+        .sentify-hero p { font-size: 0.9rem; }
+        .verdict-value { font-size: 1.85rem; }
+        .kpi-num { font-size: 1.35rem; }
+        .kpi-card { margin-bottom: 0.4rem; }
+    }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
@@ -125,10 +133,22 @@ def _get_cache() -> SentifyCache:
 catalog = _get_catalog()
 cache = _get_cache()
 
+def _get_config(key: str, default: str = "") -> str:
+    """Read config from environment (.env) or Streamlit Cloud secrets."""
+    val = os.getenv(key, "")
+    if val:
+        return val.strip()
+    try:
+        secret_val = st.secrets.get(key, default)
+        return str(secret_val).strip() if secret_val is not None else default
+    except Exception:  # noqa: BLE001 - secrets file may not exist locally
+        return default
+
+
 # --- Sidebar ---
 with st.sidebar:
     st.markdown("### Sentify Settings")
-    env_serpapi_key = os.getenv("SERPAPI_KEY", "")
+    env_serpapi_key = _get_config("SERPAPI_KEY", "")
     serpapi_key_input = st.text_input(
         "SerpApi Key (live Amazon & Flipkart)",
         type="password",
@@ -137,7 +157,7 @@ with st.sidebar:
     )
     active_serpapi_key = (serpapi_key_input or env_serpapi_key).strip()
 
-    env_key = os.getenv("GEMINI_API_KEY", "")
+    env_key = _get_config("GEMINI_API_KEY", "")
     api_key_input = st.text_input(
         "Gemini Free API Key (optional)",
         type="password",
@@ -146,7 +166,7 @@ with st.sidebar:
     )
     active_gemini_key = (api_key_input or env_key).strip()
     model_options = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"]
-    env_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()
+    env_model = _get_config("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
     if env_model and env_model not in model_options:
         model_options.insert(0, env_model)
     selected_model = st.selectbox(

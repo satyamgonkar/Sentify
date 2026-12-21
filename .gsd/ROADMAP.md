@@ -75,7 +75,7 @@ updated: 2026-12-21T14:25:00+05:30
 
 **Plans:**
 - [x] Plan 5.0: Wire SerpApi (`amazon_product` & `flipkart_product`) in `src/fetchers/live_api.py`, `app.py`, `.env.example`, and `tests/test_live_api.py` (16/16 tests passing)
-- [ ] Plan 5.1: Launch Streamlit locally and capture visual UI check / screenshot
+- [x] Plan 5.1: Prepare Streamlit Community Cloud config (`.streamlit/config.toml`, `st.secrets`, mobile CSS) & deploy guide
 - [x] Plan 5.2: Verify live `SERPAPI_KEY` + `GEMINI_API_KEY` end-to-end & cache hit (Flipkart `RCTHC7G3GZGYQMNU` + `gemini-3.1-flash-lite` verified)
 - [ ] Plan 5.3: Optional — import real Kaggle e-commerce review CSV dataset into `data/demo_catalog/catalog.json` and update Slide 6/9
 

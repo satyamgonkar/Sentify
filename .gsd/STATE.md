@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-21T15:15:30+05:30
+updated: 2026-12-21T15:23:30+05:30
 ---
 
 # Project State
@@ -8,27 +8,28 @@ updated: 2026-12-21T15:15:30+05:30
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
 **Phase:** 5 - Live Verification, Real Datasets & Deck Polish
-**Status:** executing (Live SerpApi Flipkart fetch + Gemini AI summary verified end-to-end!)
-**Plan:** Plan 5.1 / 5.3 remaining (Visual browser screenshot + optional Kaggle dataset / slide polish)
+**Status:** executing (Streamlit Cloud + Android Add-to-Home-Screen ready & pushed to GitHub!)
+**Plan:** Ready for user to deploy on `share.streamlit.io`
 
 ## Last Action
 
-Fixed two real-world live bugs discovered against real APIs:
-1. SerpApi `flipkart_product` returns `product_results.reviews` as an `int` count (1736), while review objects live in top-level `user_reviews` (`title`, `text`, `rating`, `author`, `iso_date`). Added `_pick_review_list()` type guard and `iso_date` support in `src/fetchers/live_api.py`.
-2. `gemini-2.5-flash` returned `404 NOT_FOUND` for new keys; switched default model to verified active `gemini-3.1-flash-lite` across `src/gemini_insights.py`, `app.py`, `.env`, and `.env.example`.
+Prepared Sentify for free deployment on **Streamlit Community Cloud** + mobile Android installation:
+- Added `.streamlit/config.toml` (forced light Navy/Teal theme for mobile readability).
+- Added `_get_config()` in `app.py` supporting both `.env` and `st.secrets`, plus mobile `@media (max-width: 768px)` CSS.
+- Listed `requests>=2.31.0` explicitly in `requirements.txt` and added Cloud deploy + Android install steps in `README.md`.
 
 ## Completed & Verified (Proof)
 
-- Live Flipkart SerpApi fetch (`RCTHC7G3GZGYQMNU`) → **`LIVE_OK: Toyco Rock Crawler 1:16 Offroad Monster RC Car | reviews=3 | verdict=GOOD | trust=86.1`** (cached in SQLite)
-- Live Gemini Free API (`gemini-3.1-flash-lite`) → **`source=gemini_ai`** (*"The Toyco Rock Crawler is a well-received, budget-friendly RC car..."*)
-- `.\.venv\Scripts\pytest.exe -v` → **16 passed** (updated Flipkart schema test matches real `user_reviews` response)
-- GitHub push → `https://github.com/satyamgonkar/Sentify.git` (`main`, zero secrets tracked)
+- `.\.venv\Scripts\pytest.exe -v` → **16 passed in 1.30s**
+- `AppTest` → **`CLOUD_READY_APPTEST_OK`** (0 exceptions)
+- Live Flipkart SerpApi fetch (`RCTHC7G3GZGYQMNU`) → **`GOOD`**, `trust=86.1`, cached in SQLite
+- Live Gemini Free API (`gemini-3.1-flash-lite`) → **`source=gemini_ai`**
 
 ## Next Steps
 
-1. Refresh/restart Streamlit and inspect the live `RCTHC7G3GZGYQMNU` dashboard in the browser (Plan 5.1).
-2. Test one live Amazon `/dp/<ASIN>` URL as well to verify Amazon's live SerpApi schema end-to-end.
-3. Optional: import Kaggle CSV datasets into `data/demo_catalog/catalog.json` and update Slide 6/9 (Plan 5.3).
+1. Deploy `satyamgonkar/Sentify` (`main`, `app.py`) on `https://share.streamlit.io/` and paste `SERPAPI_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` into **Secrets**.
+2. Open the `.streamlit.app` URL in Chrome on Android → **⋮ → Add to Home screen**.
+3. Optional: test one live Amazon `/dp/<ASIN>` URL and polish Slide 6/9 (Plan 5.3).
 
 ## Active Decisions
 

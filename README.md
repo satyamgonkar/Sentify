@@ -30,6 +30,18 @@ Amazon, Flipkart, and Meesho do **not** provide free public review-text APIs, an
 - **`src/fetchers/live_api.py`** provides a clean adapter slot to plug in an approved/licensed review API later without changing the UI or NLP pipeline.
 - **SQLite caching** (`data/sentify_cache.db`) keeps repeat analyses fast and preserves Gemini free-tier quota.
 
+## Deploy Free & Install on Android (Streamlit Community Cloud)
+1. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
+2. Click **Create app** → select repository `satyamgonkar/Sentify`, branch `main`, main file `app.py`.
+3. Open **Advanced settings → Secrets** and add:
+   ```toml
+   SERPAPI_KEY = "your_serpapi_key"
+   GEMINI_API_KEY = "your_gemini_key"
+   GEMINI_MODEL = "gemini-3.1-flash-lite"
+   ```
+4. Click **Deploy**.
+5. Open your live `.streamlit.app` link in **Chrome on Android → ⋮ → Add to Home screen** to install it like an app!
+
 ## Known Limitations
 - Keyword-based aspect tagging may miss subtle phrasing compared to fine-tuned transformers.
 - VADER is strongest on English reviews; sarcasm and Hinglish/non-English reviews can be misclassified.

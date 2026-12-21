@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-21T15:48:00+05:30
+updated: 2026-12-21T15:51:30+05:30
 ---
 
 # Project State
@@ -8,17 +8,19 @@ updated: 2026-12-21T15:48:00+05:30
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
 **Phase:** 6 - Android APK Distribution
-**Status:** executing (Android WebView wrapper & GitHub Actions workflow created and pushed!)
+**Status:** complete (Web app live + GitHub Actions APK build GREEN!)
 **Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
 **APK Releases URL:** https://github.com/satyamgonkar/Sentify/releases/latest
-**Plan:** Verify GitHub Actions cloud APK build finishes green
+**Plan:** Phase 6 complete; only optional Plan 5.3 (Kaggle CSV / presentation slide polish) remains
 
 ## Last Action
 
-Created lightweight Kotlin Android WebView wrapper (`android/`) + adaptive Navy/Teal launcher icon + offline retry screen + `.github/workflows/build-apk.yml` to build and publish `Sentify.apk` to GitHub Releases automatically (`DEC-007`).
+User confirmed GitHub Actions **Build Sentify Android APK** completed **green ✅** — `Sentify.apk` is published on GitHub Releases (`v1.0.0`).
 
 ## Completed & Verified (Proof)
 
+- **GitHub Actions APK Build:** **Green ✅** (`https://github.com/satyamgonkar/Sentify/actions`)
+- **APK Release Download:** `https://github.com/satyamgonkar/Sentify/releases/latest` (`Sentify.apk`)
 - **Live Cloud URL:** `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`
 - **GitHub Repo:** `https://github.com/satyamgonkar/Sentify.git` (`main`)
 - `.\.venv\Scripts\pytest.exe -v` → **16 passed in 1.30s**
@@ -28,9 +30,9 @@ Created lightweight Kotlin Android WebView wrapper (`android/`) + adaptive Navy/
 
 ## Next Steps
 
-1. Check GitHub **Actions → Build Sentify Android APK** run completes green (~2–3 mins after push).
-2. Share `https://github.com/satyamgonkar/Sentify/releases/latest` (or a QR code) so anyone on Android can download and install `Sentify.apk`.
-3. Optional: add real Kaggle dataset reviews to `catalog.json` and update Slide 6/9 (Plan 5.3).
+1. Download and install `Sentify.apk` from `https://github.com/satyamgonkar/Sentify/releases/latest` on your Android phone and verify it opens Sentify cleanly.
+2. Share the Releases link (or QR code) with teammates/evaluators (note: SerpApi free tier is 250 live searches/month shared across users; demo buttons & cached products cost 0).
+3. Optional (Plan 5.3): Add real Kaggle dataset reviews to `catalog.json`, update Slide 6 with real screenshots, and add Limitations list to Slide 9.
 
 ## Active Decisions
 

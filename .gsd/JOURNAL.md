@@ -28,3 +28,4 @@ Read `.gsd/STATE.md` and `.gsd/TODO.md`, then proceed with Phase 5 (live preview
 - Fixed live Flipkart `user_reviews` parsing bug + switched default Gemini model to `gemini-3.1-flash-lite` (`e6ef702`).
 - Added `.streamlit/config.toml`, `st.secrets` support, mobile CSS, and deploy guide (`1a28325`).
 - Deployed live at `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`.
+- Built Kotlin Android WebView wrapper (`android/`) + GitHub Actions workflow (`06319e0`); **Build Sentify Android APK** succeeded green on first run and published `Sentify.apk` to `https://github.com/satyamgonkar/Sentify/releases/latest`.

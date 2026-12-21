@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sentify_navy">#0B2239</color>
+    <color name="sentify_teal">#14A098</color>
+    <color name="sentify_bg">#F7F9FC</color>
+    <color name="sentify_muted">#64748B</color>
+</resources>

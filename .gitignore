@@ -10,6 +10,13 @@ __pycache__/
 data/sentify_cache.db
 data/test_cache.db
 
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+
 # OS / Editor
 .DS_Store
 Thumbs.db

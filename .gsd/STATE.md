@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-21T15:43:00+05:30
+updated: 2026-12-21T15:48:00+05:30
 ---
 
 # Project State
@@ -7,19 +7,20 @@ updated: 2026-12-21T15:43:00+05:30
 ## Current Position
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
-**Phase:** 5 - Live Verification, Real Datasets & Deck Polish
-**Status:** live (Deployed to Streamlit Community Cloud!)
+**Phase:** 6 - Android APK Distribution
+**Status:** executing (Android WebView wrapper & GitHub Actions workflow created and pushed!)
 **Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
-**Plan:** Ready for Android install & optional Plan 5.3 (real Kaggle dataset + slide polish)
+**APK Releases URL:** https://github.com/satyamgonkar/Sentify/releases/latest
+**Plan:** Verify GitHub Actions cloud APK build finishes green
 
 ## Last Action
 
-User deployed Sentify live on **Streamlit Community Cloud** at `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`.
+Created lightweight Kotlin Android WebView wrapper (`android/`) + adaptive Navy/Teal launcher icon + offline retry screen + `.github/workflows/build-apk.yml` to build and publish `Sentify.apk` to GitHub Releases automatically (`DEC-007`).
 
 ## Completed & Verified (Proof)
 
 - **Live Cloud URL:** `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`
-- **GitHub Repo:** `https://github.com/satyamgonkar/Sentify.git` (`main`, latest deploy commit `1a28325`)
+- **GitHub Repo:** `https://github.com/satyamgonkar/Sentify.git` (`main`)
 - `.\.venv\Scripts\pytest.exe -v` → **16 passed in 1.30s**
 - `AppTest` → **`CLOUD_READY_APPTEST_OK`** (0 exceptions)
 - Live Flipkart SerpApi fetch (`RCTHC7G3GZGYQMNU`) → **`GOOD`**, `trust=86.1`, cached in SQLite
@@ -27,9 +28,9 @@ User deployed Sentify live on **Streamlit Community Cloud** at `https://sentify-
 
 ## Next Steps
 
-1. Open `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/` on Android Chrome → **⋮ → Add to Home screen**.
-2. Test a live Flipkart link (`RCTHC7G3GZGYQMNU`) and a live Amazon `/dp/<ASIN>` link on the cloud app to confirm Secrets are active.
-3. Optional (Plan 5.3): Add real Kaggle dataset reviews to `catalog.json`, update Slide 6 with real screenshots, and add Limitations list to Slide 9.
+1. Check GitHub **Actions → Build Sentify Android APK** run completes green (~2–3 mins after push).
+2. Share `https://github.com/satyamgonkar/Sentify/releases/latest` (or a QR code) so anyone on Android can download and install `Sentify.apk`.
+3. Optional: add real Kaggle dataset reviews to `catalog.json` and update Slide 6/9 (Plan 5.3).
 
 ## Active Decisions
 

@@ -44,6 +44,12 @@ Amazon, Flipkart, and Meesho do **not** provide free public review-text APIs, an
 4. Click **Deploy**.
 5. Open your live `.streamlit.app` link in **Chrome on Android → ⋮ → Add to Home screen** to install it like an app!
 
+## Downloadable Android APK (`Sentify.apk`)
+Every push to `android/` or `.github/workflows/build-apk.yml` automatically builds an installable **`Sentify.apk`** via GitHub Actions and publishes it to **GitHub Releases**:
+- Download page: `https://github.com/satyamgonkar/Sentify/releases/latest`
+- No API keys are stored inside the APK (it securely wraps the live Streamlit Cloud app).
+- Users tap `Sentify.apk`, allow **Install unknown apps** if prompted, and launch **Sentify**.
+
 ## Known Limitations
 - Keyword-based aspect tagging may miss subtle phrasing compared to fine-tuned transformers.
 - VADER is strongest on English reviews; sarcasm and Hinglish/non-English reviews can be misclassified.

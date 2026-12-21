@@ -145,10 +145,14 @@ with st.sidebar:
         help="Free key from aistudio.google.com/app/apikey. Used ONLY for AI summary, strengths/concerns, and mismatch insights. Works offline without it.",
     )
     active_gemini_key = (api_key_input or env_key).strip()
+    model_options = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"]
+    env_model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()
+    if env_model and env_model not in model_options:
+        model_options.insert(0, env_model)
     selected_model = st.selectbox(
         "Gemini Model",
-        options=["gemini-2.5-flash", "gemini-2.0-flash"],
-        index=0 if os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL) == "gemini-2.5-flash" else 1,
+        options=model_options,
+        index=model_options.index(env_model) if env_model in model_options else 0,
     )
     force_refresh_ai = st.checkbox("Regenerate AI summary (skip cache)", value=False)
     force_refresh_reviews = st.checkbox("Refetch live reviews (uses SerpApi quota)", value=False)

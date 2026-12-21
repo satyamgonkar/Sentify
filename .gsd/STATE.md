@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-21T15:08:30+05:30
+updated: 2026-12-21T15:15:30+05:30
 ---
 
 # Project State
@@ -8,26 +8,27 @@ updated: 2026-12-21T15:08:30+05:30
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
 **Phase:** 5 - Live Verification, Real Datasets & Deck Polish
-**Status:** executing (Pushed to GitHub `origin/main`; ready for live SerpApi + Gemini test)
-**Plan:** Plan 5.2 (Live API verification)
+**Status:** executing (Live SerpApi Flipkart fetch + Gemini AI summary verified end-to-end!)
+**Plan:** Plan 5.1 / 5.3 remaining (Visual browser screenshot + optional Kaggle dataset / slide polish)
 
 ## Last Action
 
-Verified no secrets in git history, confirmed `origin` (`https://github.com/satyamgonkar/Sentify.git`), and pushed `main` (`cc9819f`) to GitHub.
+Fixed two real-world live bugs discovered against real APIs:
+1. SerpApi `flipkart_product` returns `product_results.reviews` as an `int` count (1736), while review objects live in top-level `user_reviews` (`title`, `text`, `rating`, `author`, `iso_date`). Added `_pick_review_list()` type guard and `iso_date` support in `src/fetchers/live_api.py`.
+2. `gemini-2.5-flash` returned `404 NOT_FOUND` for new keys; switched default model to verified active `gemini-3.1-flash-lite` across `src/gemini_insights.py`, `app.py`, `.env`, and `.env.example`.
 
 ## Completed & Verified (Proof)
 
-- `git push -u origin main` → **`* [new branch] main -> main`** (`https://github.com/satyamgonkar/Sentify.git`)
-- `git ls-files .env` → empty (secrets excluded); `git show HEAD:.env.example` → blank keys
-- `.\.venv\Scripts\pytest.exe -v` → **16 passed in 1.62s** (`test_url_parser.py`: 7, `test_analyzer.py`: 3, `test_live_api.py`: 6)
-- Streamlit `AppTest` with live Flipkart URL (`RCTHC7G3GZGYQMNU`, no key) → **`STREAMLIT_SERPAPI_OK errors= 1`** (graceful `SERPAPI_KEY` prompt, 0 exceptions)
-- Previous Phase 4 smoke test → `SMOKE_OK` across all 6 demo catalog products
+- Live Flipkart SerpApi fetch (`RCTHC7G3GZGYQMNU`) → **`LIVE_OK: Toyco Rock Crawler 1:16 Offroad Monster RC Car | reviews=3 | verdict=GOOD | trust=86.1`** (cached in SQLite)
+- Live Gemini Free API (`gemini-3.1-flash-lite`) → **`source=gemini_ai`** (*"The Toyco Rock Crawler is a well-received, budget-friendly RC car..."*)
+- `.\.venv\Scripts\pytest.exe -v` → **16 passed** (updated Flipkart schema test matches real `user_reviews` response)
+- GitHub push → `https://github.com/satyamgonkar/Sentify.git` (`main`, zero secrets tracked)
 
 ## Next Steps
 
-1. Run Streamlit (`.\.venv\Scripts\streamlit.exe run app.py`) and test a live Flipkart/Amazon link (e.g., `RCTHC7G3GZGYQMNU`) using the keys now in `.env`.
-2. Confirm live `GEMINI_API_KEY` AI summary + `SERPAPI_KEY` fetch + SQLite cache hit together in the browser (and capture screenshot for Plan 5.1).
-3. Optional: import Kaggle CSV datasets into `data/demo_catalog/catalog.json` and update Slide 6/9.
+1. Refresh/restart Streamlit and inspect the live `RCTHC7G3GZGYQMNU` dashboard in the browser (Plan 5.1).
+2. Test one live Amazon `/dp/<ASIN>` URL as well to verify Amazon's live SerpApi schema end-to-end.
+3. Optional: import Kaggle CSV datasets into `data/demo_catalog/catalog.json` and update Slide 6/9 (Plan 5.3).
 
 ## Active Decisions
 

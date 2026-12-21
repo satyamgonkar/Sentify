@@ -75,19 +75,22 @@ def test_amazon_live_fetch_parses_and_analyzes(mock_get):
 
 
 @patch("src.fetchers.live_api.requests.get")
-def test_flipkart_live_fetch_parses_pid(mock_get):
+def test_flipkart_live_fetch_parses_real_user_reviews_schema(mock_get):
+    """Matches real SerpApi flipkart_product response where product_results.reviews is an int."""
     mock_get.return_value = _mock_response(
         200,
         {
             "product_results": {
                 "title": "Test Running Shoes",
-                "rating": 4.1,
-                "price": "₹1,299",
-                "reviews": [
-                    {"title": "Great fit", "rating": 5, "date": "2026-09-12T00:00:00Z", "comment": "Super comfortable shoes and fast delivery.", "verified_purchase": True},
-                    {"title": "Size issue", "rating": 2, "date": "2026-09-15T00:00:00Z", "comment": "Very tight size and cheap sole quality.", "verified_purchase": True},
-                ],
-            }
+                "categories": ["Footwear", "Sports Shoes"],
+                "rating": 3.7,
+                "reviews": 1736,
+                "price": "₹687",
+            },
+            "user_reviews": [
+                {"title": "Great fit", "rating": 5, "iso_date": "2026-09-12T00:00:00Z", "text": "Super comfortable shoes and fast delivery.", "author": "A"},
+                {"title": "Size issue", "rating": 2, "iso_date": "2026-09-15T00:00:00Z", "text": "Very tight size and cheap sole quality.", "author": "B"},
+            ],
         },
     )
     adapter = LiveAPIAdapter(api_key="test_key")
@@ -100,6 +103,7 @@ def test_flipkart_live_fetch_parses_pid(mock_get):
     assert bundle.data_source == "live_api"
     assert bundle.category == "fashion"
     assert len(bundle.reviews) == 2
+    assert bundle.reviews[0].date == "2026-09-12"
 
 
 @patch("src.fetchers.live_api.requests.get")

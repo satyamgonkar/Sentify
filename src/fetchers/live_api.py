@@ -56,9 +56,19 @@ def _normalize_price(product_results: dict[str, Any]) -> str | None:
     return None
 
 
+def _pick_review_list(*candidates: Any) -> list[dict[str, Any]]:
+    """Return the first non-empty list candidate, ignoring int counts or dicts."""
+    for candidate in candidates:
+        if isinstance(candidate, list) and candidate:
+            return candidate
+    return []
+
+
 def _parse_review_list(
-    raw_reviews: list[dict[str, Any]], prefix: str, fallback_rating: float
+    raw_reviews: Any, prefix: str, fallback_rating: float
 ) -> list[Review]:
+    if not isinstance(raw_reviews, list):
+        return []
     reviews: list[Review] = []
     for idx, item in enumerate(raw_reviews, start=1):
         if not isinstance(item, dict):
@@ -80,7 +90,7 @@ def _parse_review_list(
         rating = _extract_numeric_rating(item.get("rating"), default=fallback_rating or 3.0)
         rating = max(1.0, min(5.0, rating))
 
-        date_val = item.get("date")
+        date_val = item.get("iso_date") or item.get("date")
         date_str = str(date_val)[:10] if date_val else None
 
         reviews.append(
@@ -150,11 +160,12 @@ class LiveAPIAdapter(ReviewFetcher):
 
         product = data.get("product_results") or {}
         reviews_info = data.get("reviews_information") or {}
-        raw_reviews = (
-            reviews_info.get("authors_reviews")
-            or (data.get("reviews_results") or {}).get("reviews")
-            or data.get("top_reviews")
-            or []
+        raw_reviews = _pick_review_list(
+            reviews_info.get("authors_reviews"),
+            (data.get("reviews_results") or {}).get("reviews"),
+            data.get("user_reviews"),
+            data.get("top_reviews"),
+            product.get("reviews"),
         )
 
         listed_rating = _extract_numeric_rating(product.get("rating"), default=0.0)
@@ -203,11 +214,13 @@ class LiveAPIAdapter(ReviewFetcher):
         )
 
         product = data.get("product_results") or {}
-        raw_reviews = (
-            product.get("reviews")
-            or (data.get("reviews_results") or {}).get("reviews")
-            or data.get("reviews")
-            or []
+        # SerpApi returns total review count as int in product_results["reviews"],
+        # while actual customer review objects live in top-level "user_reviews".
+        raw_reviews = _pick_review_list(
+            data.get("user_reviews"),
+            (data.get("reviews_results") or {}).get("reviews"),
+            data.get("reviews"),
+            product.get("reviews"),
         )
         listed_rating = _extract_numeric_rating(product.get("rating"), default=0.0)
         reviews = _parse_review_list(raw_reviews, prefix=f"serp-flp-{pid}", fallback_rating=listed_rating)
@@ -220,17 +233,24 @@ class LiveAPIAdapter(ReviewFetcher):
             )
 
         title = str(product.get("title") or parsed.title_hint or f"Flipkart Product {pid}")
+        cat_hint = " ".join(
+            [title, *(str(c) for c in (product.get("categories") or []))]
+        )
         return ProductBundle(
             platform="flipkart",
             product_id=pid,
             title=title,
-            category=detect_category(title),
+            category=detect_category(cat_hint),
             price_display=_normalize_price(product),
             listed_rating=listed_rating or (sum(r.rating for r in reviews) / len(reviews)),
             data_source="live_api",
             fetched_at=datetime.now(timezone.utc).isoformat(),
             sample_url=parsed.raw_url,
-            note="Fetched live via SerpApi (flipkart_product). Cached locally in SQLite to save quota.",
+            note=(
+                f"Fetched live via SerpApi (flipkart_product): analyzed {len(reviews)} featured "
+                f"reviews (listing reports {product.get('reviews', len(reviews))} total reviews). "
+                "Cached locally in SQLite to save quota."
+            ),
             reviews=reviews,
         )
 

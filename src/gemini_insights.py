@@ -10,7 +10,7 @@ from src.analyzer import AnalysisResult
 from src.cache import SentifyCache
 from src.models import GeminiInsight
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
 
 
 def _extract_json_block(raw_text: str) -> dict:

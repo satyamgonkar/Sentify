@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-21T14:54:00+05:30
+updated: 2026-12-21T15:08:30+05:30
 ---
 
 # Project State
@@ -8,25 +8,26 @@ updated: 2026-12-21T14:54:00+05:30
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
 **Phase:** 5 - Live Verification, Real Datasets & Deck Polish
-**Status:** executing (`.git` initialized, both API keys saved locally in gitignored `.env`; ready for live test)
+**Status:** executing (Pushed to GitHub `origin/main`; ready for live SerpApi + Gemini test)
 **Plan:** Plan 5.2 (Live API verification)
 
 ## Last Action
 
-Scrubbed the accidental `GEMINI_API_KEY` from `.env.example` (already present in gitignored `.env` alongside `SERPAPI_KEY`), initialized local Git repo (`git init`), and created the baseline commit.
+Verified no secrets in git history, confirmed `origin` (`https://github.com/satyamgonkar/Sentify.git`), and pushed `main` (`cc9819f`) to GitHub.
 
 ## Completed & Verified (Proof)
 
+- `git push -u origin main` → **`* [new branch] main -> main`** (`https://github.com/satyamgonkar/Sentify.git`)
+- `git ls-files .env` → empty (secrets excluded); `git show HEAD:.env.example` → blank keys
 - `.\.venv\Scripts\pytest.exe -v` → **16 passed in 1.62s** (`test_url_parser.py`: 7, `test_analyzer.py`: 3, `test_live_api.py`: 6)
 - Streamlit `AppTest` with live Flipkart URL (`RCTHC7G3GZGYQMNU`, no key) → **`STREAMLIT_SERPAPI_OK errors= 1`** (graceful `SERPAPI_KEY` prompt, 0 exceptions)
 - Previous Phase 4 smoke test → `SMOKE_OK` across all 6 demo catalog products
 
 ## Next Steps
 
-1. Restart/refresh Streamlit and test a live Flipkart/Amazon link (e.g., `RCTHC7G3GZGYQMNU`) using the keys now in `.env`.
+1. Run Streamlit (`.\.venv\Scripts\streamlit.exe run app.py`) and test a live Flipkart/Amazon link (e.g., `RCTHC7G3GZGYQMNU`) using the keys now in `.env`.
 2. Confirm live `GEMINI_API_KEY` AI summary + `SERPAPI_KEY` fetch + SQLite cache hit together in the browser (and capture screenshot for Plan 5.1).
-3. Create a GitHub remote repo (optional; `gh` CLI is not installed here, so create on github.com and run `git remote add origin <url>` + `git push -u origin main`).
-4. Optional: import Kaggle CSV datasets into `data/demo_catalog/catalog.json` and update Slide 6/9.
+3. Optional: import Kaggle CSV datasets into `data/demo_catalog/catalog.json` and update Slide 6/9.
 
 ## Active Decisions
 
@@ -47,7 +48,6 @@ Scrubbed the accidental `GEMINI_API_KEY` from `.env.example` (already present in
 ## Concerns
 
 - Live SerpApi response schemas can vary slightly across individual product pages (e.g., listings with zero text reviews or summary-only reviews); fallback parsers handle both `authors_reviews` and `summary.text`.
-- `gh` CLI is not installed locally, so pushing to GitHub requires adding a remote URL created on github.com.
 - Consider rotating your Gemini key later if `.env.example` was ever shared before being scrubbed.
 
 ## Session Context

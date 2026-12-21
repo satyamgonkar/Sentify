@@ -1,5 +1,7 @@
 # Sentify — E-Commerce Product Sentiment & Rating Analyzer
 
+**Live App:** [sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app](https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/)
+
 A URL-first **Streamlit** minor project (BGI Mandideep) that analyzes e-commerce product reviews across **Fashion & Apparel**, **Electronics**, **Home & Kitchen**, and **Beauty / General E-Commerce**.
 
 ## Pipeline

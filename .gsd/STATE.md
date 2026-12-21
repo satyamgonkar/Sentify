@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-21T15:23:30+05:30
+updated: 2026-12-21T15:43:00+05:30
 ---
 
 # Project State
@@ -8,18 +8,18 @@ updated: 2026-12-21T15:23:30+05:30
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
 **Phase:** 5 - Live Verification, Real Datasets & Deck Polish
-**Status:** executing (Streamlit Cloud + Android Add-to-Home-Screen ready & pushed to GitHub!)
-**Plan:** Ready for user to deploy on `share.streamlit.io`
+**Status:** live (Deployed to Streamlit Community Cloud!)
+**Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
+**Plan:** Ready for Android install & optional Plan 5.3 (real Kaggle dataset + slide polish)
 
 ## Last Action
 
-Prepared Sentify for free deployment on **Streamlit Community Cloud** + mobile Android installation:
-- Added `.streamlit/config.toml` (forced light Navy/Teal theme for mobile readability).
-- Added `_get_config()` in `app.py` supporting both `.env` and `st.secrets`, plus mobile `@media (max-width: 768px)` CSS.
-- Listed `requests>=2.31.0` explicitly in `requirements.txt` and added Cloud deploy + Android install steps in `README.md`.
+User deployed Sentify live on **Streamlit Community Cloud** at `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`.
 
 ## Completed & Verified (Proof)
 
+- **Live Cloud URL:** `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`
+- **GitHub Repo:** `https://github.com/satyamgonkar/Sentify.git` (`main`, latest deploy commit `1a28325`)
 - `.\.venv\Scripts\pytest.exe -v` → **16 passed in 1.30s**
 - `AppTest` → **`CLOUD_READY_APPTEST_OK`** (0 exceptions)
 - Live Flipkart SerpApi fetch (`RCTHC7G3GZGYQMNU`) → **`GOOD`**, `trust=86.1`, cached in SQLite
@@ -27,9 +27,9 @@ Prepared Sentify for free deployment on **Streamlit Community Cloud** + mobile A
 
 ## Next Steps
 
-1. Deploy `satyamgonkar/Sentify` (`main`, `app.py`) on `https://share.streamlit.io/` and paste `SERPAPI_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL` into **Secrets**.
-2. Open the `.streamlit.app` URL in Chrome on Android → **⋮ → Add to Home screen**.
-3. Optional: test one live Amazon `/dp/<ASIN>` URL and polish Slide 6/9 (Plan 5.3).
+1. Open `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/` on Android Chrome → **⋮ → Add to Home screen**.
+2. Test a live Flipkart link (`RCTHC7G3GZGYQMNU`) and a live Amazon `/dp/<ASIN>` link on the cloud app to confirm Secrets are active.
+3. Optional (Plan 5.3): Add real Kaggle dataset reviews to `catalog.json`, update Slide 6 with real screenshots, and add Limitations list to Slide 9.
 
 ## Active Decisions
 

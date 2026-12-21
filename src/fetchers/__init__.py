@@ -1,0 +1,1 @@
+"""Pluggable review fetcher adapters."""

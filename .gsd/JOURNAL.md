@@ -1,0 +1,25 @@
+# JOURNAL.md — Session Log
+
+## 2026-12-21 — Session 1: Initial MVP Build & GSD Onboarding
+
+### Accomplished
+- Analyzed 10-slide minor project deck (*E-Commerce Product Sentiment & Rating Analyzer*, BGI Mandideep).
+- Finalized URL-only, Streamlit, Gemini Free API, multi-domain plan (`Fashion` + `Electronics` + `Home & Kitchen` + `Beauty` + `General`).
+- Built complete application across `app.py`, `src/` (11 modules), `data/demo_catalog/catalog.json` (6 products), `tests/` (10 tests), `README.md`, `requirements.txt`, `.env.example`, `pytest.ini`.
+- Installed `.venv` (Python 3.13.9, Streamlit 1.68.0, `google-genai` 3.12.0, `pandas`, `vaderSentiment`, `matplotlib`, `seaborn`, `wordcloud`, `pytest`).
+- Migrated deprecated `use_container_width=True` to `width="stretch"` in `app.py`.
+- Verified empirically:
+  - `.\.venv\Scripts\pytest.exe -v` → `10 passed in 2.29s`
+  - Chart + SQLite cache smoke test → `SMOKE_OK` across all 6 products
+  - Streamlit `AppTest` → `STREAMLIT_CLEAN_OK dataframes= 2` (0 exceptions, 0 warnings)
+- Onboarded project into GSD Mission Control (`.gsd/` state files + updated `.gemini/GEMINI.md` resume protocol + `.gitignore`).
+
+### Next Session Starting Point
+Read `.gsd/STATE.md` and `.gsd/TODO.md`, then proceed with Phase 5 (live preview/screenshot, real `GEMINI_API_KEY` test, optional Kaggle CSV import, and slide updates).
+
+## 2026-12-21 — Session 1 (continued): Wired SerpApi Live Fetching
+- Implemented `LiveAPIAdapter` with SerpApi (`engine=amazon_product` and `engine=flipkart_product`) in `src/fetchers/live_api.py`.
+- Added `SERPAPI_KEY` input and `Refetch live reviews` option in `app.py` sidebar, plus `SERPAPI_KEY=` in `.env.example`.
+- Added 6 mocked HTTP tests in `tests/test_live_api.py`.
+- Verified `pytest -v` (`16 passed in 1.62s`) and Streamlit `AppTest` (`STREAMLIT_SERPAPI_OK errors= 1`).
+- Logged `DEC-006` and updated `.gsd/STATE.md` and `.gsd/ROADMAP.md`.

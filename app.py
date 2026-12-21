@@ -1,0 +1,448 @@
+"""Sentify — URL-Only E-Commerce Product Sentiment & Rating Analyzer (Streamlit)."""
+
+from __future__ import annotations
+
+import os
+
+import matplotlib.pyplot as plt
+import streamlit as st
+from dotenv import load_dotenv
+
+from src.analyzer import analyze_product
+from src.aspects import CATEGORY_LABELS
+from src.cache import SentifyCache
+from src.fetchers.base import FetchError
+from src.fetchers.demo_catalog import IndexedCatalogAdapter
+from src.fetchers.live_api import LiveAPIAdapter
+from src.gemini_insights import DEFAULT_GEMINI_MODEL, generate_gemini_insight
+from src.url_parser import parse_product_url
+from src.visuals import (
+    make_driver_chart,
+    make_mismatch_heatmap,
+    make_rating_bar,
+    make_sentiment_donut,
+    make_wordcloud_figure,
+)
+
+load_dotenv()
+
+st.set_page_config(
+    page_title="Sentify — Product Sentiment & Rating Analyzer",
+    page_icon="🔍",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+CUSTOM_CSS = """
+<style>
+    .main { background-color: #F7F9FC; }
+    .sentify-hero {
+        background: linear-gradient(125deg, #0B2239 0%, #123B5D 65%, #14A098 100%);
+        color: white;
+        padding: 1.6rem 2rem;
+        border-radius: 16px;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 8px 24px rgba(11, 34, 57, 0.14);
+    }
+    .sentify-hero h1 {
+        color: white !important;
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+    .sentify-hero p {
+        color: #DCEAF4;
+        margin: 0.45rem 0 0 0;
+        font-size: 1rem;
+    }
+    .verdict-card {
+        border-radius: 14px;
+        padding: 1.35rem 1.6rem;
+        color: white;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+        height: 100%;
+    }
+    .verdict-GOOD { background: linear-gradient(135deg, #1E9B55, #147A40); }
+    .verdict-AVERAGE { background: linear-gradient(135deg, #E09F24, #C17F0E); }
+    .verdict-WASTE { background: linear-gradient(135deg, #D64545, #A82828); }
+    .verdict-label { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; }
+    .verdict-value { font-size: 2.3rem; font-weight: 900; margin: 0.15rem 0; }
+    .kpi-card {
+        background: white;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        height: 100%;
+    }
+    .kpi-title { color: #64748B; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .kpi-num { color: #0B2239; font-size: 1.65rem; font-weight: 800; line-height: 1.15; }
+    .kpi-sub { color: #64748B; font-size: 0.78rem; margin-top: 0.2rem; }
+    .pill {
+        display: inline-block;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-right: 0.4rem;
+        margin-bottom: 0.35rem;
+    }
+    .pill-navy { background: #E2E8F0; color: #0B2239; }
+    .pill-teal { background: #D1F2EE; color: #0E6B65; }
+    .pill-amber { background: #FEF3C7; color: #92400E; }
+    .pill-green { background: #DCFCE7; color: #166534; }
+    .insight-box {
+        background: white;
+        border: 1px solid #E2E8F0;
+        border-left: 5px solid #14A098;
+        border-radius: 12px;
+        padding: 1.1rem 1.3rem;
+        margin-top: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    .section-title {
+        color: #0B2239;
+        font-size: 1.18rem;
+        font-weight: 800;
+        margin: 1.1rem 0 0.5rem 0;
+    }
+</style>
+"""
+st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+# Initialize shared resources
+@st.cache_resource
+def _get_catalog() -> IndexedCatalogAdapter:
+    return IndexedCatalogAdapter()
+
+
+@st.cache_resource
+def _get_cache() -> SentifyCache:
+    return SentifyCache()
+
+
+catalog = _get_catalog()
+cache = _get_cache()
+
+# --- Sidebar ---
+with st.sidebar:
+    st.markdown("### Sentify Settings")
+    env_serpapi_key = os.getenv("SERPAPI_KEY", "")
+    serpapi_key_input = st.text_input(
+        "SerpApi Key (live Amazon & Flipkart)",
+        type="password",
+        placeholder="Free key from serpapi.com (250/mo)",
+        help="Optional free key from serpapi.com. Fetches live Amazon & Flipkart reviews (1 call per new product; cached locally in SQLite so repeat lookups cost 0 quota). Meesho uses demo catalog.",
+    )
+    active_serpapi_key = (serpapi_key_input or env_serpapi_key).strip()
+
+    env_key = os.getenv("GEMINI_API_KEY", "")
+    api_key_input = st.text_input(
+        "Gemini Free API Key (optional)",
+        type="password",
+        placeholder="Paste key from Google AI Studio",
+        help="Free key from aistudio.google.com/app/apikey. Used ONLY for AI summary, strengths/concerns, and mismatch insights. Works offline without it.",
+    )
+    active_gemini_key = (api_key_input or env_key).strip()
+    selected_model = st.selectbox(
+        "Gemini Model",
+        options=["gemini-2.5-flash", "gemini-2.0-flash"],
+        index=0 if os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL) == "gemini-2.5-flash" else 1,
+    )
+    force_refresh_ai = st.checkbox("Regenerate AI summary (skip cache)", value=False)
+    force_refresh_reviews = st.checkbox("Refetch live reviews (uses SerpApi quota)", value=False)
+
+    st.divider()
+    st.markdown("### How URL Fetching Works")
+    st.info(
+        "- **Live mode (`SERPAPI_KEY`):** Fetches live **Amazon** & **Flipkart** reviews via SerpApi (250 free/mo) and caches them in SQLite.\n"
+        "- **Demo mode:** 6 indexed multi-domain products (including **Meesho**) work offline with zero API keys.\n"
+        "- **AI summaries (`GEMINI_API_KEY`):** 1 compact Gemini call cached in SQLite, with rule-based fallback."
+    )
+    if st.button("Clear Local Cache", width="stretch"):
+        cache.clear()
+        st.success("Cache cleared.")
+
+    st.caption("BGI Mandideep • Minor Project\nSatyam • Pratham • Priya • Rajnandani")
+
+live_api = LiveAPIAdapter(api_key=active_serpapi_key)
+
+# --- Hero Header ---
+st.markdown(
+    """
+    <div class="sentify-hero">
+        <h1>Sentify — Product Sentiment &amp; Rating Analyzer</h1>
+        <p>Paste an Amazon, Flipkart, or Meesho product link → Detect platform → Score review sentiment → Spot mismatches &amp; complaints → Get a clear <b>GOOD / AVERAGE / WASTE</b> verdict.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# --- URL Input State ---
+if "product_url" not in st.session_state:
+    st.session_state["product_url"] = ""
+if "run_analysis" not in st.session_state:
+    st.session_state["run_analysis"] = False
+
+input_col, btn_col = st.columns([5, 1.2], vertical_alignment="bottom")
+with input_col:
+    url_text = st.text_input(
+        "Product Link (Amazon / Flipkart / Meesho)",
+        value=st.session_state["product_url"],
+        placeholder="https://www.flipkart.com/novapulse-pro-tws-wireless-earbuds/p/ITMEARBUDS77?pid=ITMEARBUDS77",
+        key="url_widget",
+    )
+with btn_col:
+    analyze_clicked = st.button("Analyze Product", type="primary", width="stretch")
+
+if analyze_clicked:
+    st.session_state["product_url"] = url_text
+    st.session_state["run_analysis"] = True
+
+# --- One-click Demo Product Chips (Fashion + General E-Commerce) ---
+st.markdown("<div style='font-size:0.84rem;color:#475569;margin:0.35rem 0 0.25rem 0;'><b>Quick Demo Product Links</b> (Fashion • Electronics • Home &amp; Kitchen • Beauty):</div>", unsafe_allow_html=True)
+demo_items = catalog.list_products()
+chip_cols = st.columns(3)
+verdict_emoji = {"GOOD": "🟢", "AVERAGE": "🟡", "WASTE": "🔴"}
+
+for idx, item in enumerate(demo_items):
+    cat_label = CATEGORY_LABELS.get(item["category"], item["category"].title())
+    badge = verdict_emoji.get(item["expected_verdict"], "⚪")
+    short_title = item["title"] if len(item["title"]) <= 34 else item["title"][:31] + "..."
+    label = f"{badge} {short_title}  •  {item['platform'].title()} ({cat_label})"
+    with chip_cols[idx % 3]:
+        if st.button(label, key=f"demo_{item['product_id']}", width="stretch"):
+            st.session_state["product_url"] = item["sample_url"]
+            st.session_state["run_analysis"] = True
+            st.rerun()
+
+st.divider()
+
+# --- Execution Flow ---
+target_url = st.session_state["product_url"].strip()
+if not st.session_state["run_analysis"] or not target_url:
+    st.markdown(
+        """
+        <div class="insight-box">
+            <b>Ready to analyze!</b> Paste a supported product link above or click any of the 6 sample products
+            across <b>Fashion</b>, <b>Electronics</b>, <b>Home &amp; Kitchen</b>, and <b>Beauty</b> to run the full
+            8-step sentiment &amp; rating pipeline.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.stop()
+
+parsed = parse_product_url(target_url)
+
+# Step 1 & 2: URL validation + platform detection
+if not parsed.is_valid:
+    st.error(parsed.error or "Invalid product link.")
+    st.stop()
+
+# Step 3: Fetch reviews (Cache -> Indexed Catalog -> SerpApi Live API)
+bundle = None if force_refresh_reviews else cache.get_bundle(parsed.platform, parsed.product_id or "")
+if bundle is None:
+    try:
+        if catalog.has_product(parsed):
+            bundle = catalog.fetch(parsed)
+            cache.set_bundle(bundle)
+        else:
+            with st.spinner(f"Fetching live reviews for {parsed.platform.title()} ({parsed.product_id}) via SerpApi..."):
+                bundle = live_api.fetch(parsed)
+            cache.set_bundle(bundle)
+    except FetchError as err:
+        st.warning(f"**Platform Detected:** `{parsed.platform.title()}`  |  **Product ID:** `{parsed.product_id}`" + (f"  |  **Slug:** `{parsed.title_hint}`" if parsed.title_hint else ""))
+        st.error(str(err))
+        st.stop()
+
+# Step 4–8: NLP, Mismatch, Drivers, Verdict
+with st.spinner("Cleaning reviews, scoring sentiment, and building diagnostics..."):
+    analysis = analyze_product(bundle)
+    insight = generate_gemini_insight(
+        analysis,
+        cache=cache,
+        api_key=active_gemini_key,
+        model_name=selected_model,
+        force_refresh=force_refresh_ai,
+    )
+
+# --- Product Header ---
+source_label = "Cached" if bundle.data_source == "cache" else ("Live API (SerpApi)" if bundle.data_source == "live_api" else "Demo Catalog")
+ai_pill_cls = "pill-green" if insight.source == "gemini_ai" else "pill-amber"
+ai_pill_txt = f"Gemini AI ({insight.model_name})" if insight.source == "gemini_ai" else "Rule-Based Summary"
+
+st.markdown(
+    f"""
+    <div style="margin-bottom:0.8rem;">
+        <span class="pill pill-navy">{bundle.platform.upper()}</span>
+        <span class="pill pill-teal">{analysis.category_label}</span>
+        <span class="pill pill-navy">ID: {bundle.product_id}</span>
+        <span class="pill pill-navy">Source: {source_label}</span>
+        <span class="pill {ai_pill_cls}">{ai_pill_txt}</span>
+        <h2 style="margin:0.3rem 0 0.15rem 0;color:#0B2239;">{bundle.title}</h2>
+        <div style="color:#64748B;font-size:0.88rem;">
+            {f"Listed Price: <b>{bundle.price_display}</b> &nbsp;•&nbsp; " if bundle.price_display else ""}
+            Listed Rating: <b>{bundle.listed_rating:.1f}★</b> &nbsp;•&nbsp;
+            Analyzed Reviews: <b>{analysis.total_reviews}</b>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# --- Verdict Banner + KPIs ---
+v_col, k1, k2, k3, k4 = st.columns([1.8, 1, 1, 1, 1])
+with v_col:
+    st.markdown(
+        f"""
+        <div class="verdict-card verdict-{analysis.verdict}">
+            <div class="verdict-label">Product Verdict</div>
+            <div class="verdict-value">{analysis.verdict}</div>
+            <div style="font-size:0.86rem;line-height:1.35;">{analysis.verdict_reason}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+with k1:
+    st.markdown(
+        f"""
+        <div class="kpi-card">
+            <div class="kpi-title">Trust Score</div>
+            <div class="kpi-num">{analysis.trust_score:.0f}/100</div>
+            <div class="kpi-sub">60% text + 40% stars</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with k2:
+    st.markdown(
+        f"""
+        <div class="kpi-card">
+            <div class="kpi-title">Sentiment Index</div>
+            <div class="kpi-num">{analysis.sentiment_index:.0f}/100</div>
+            <div class="kpi-sub">Avg {analysis.avg_rating:.2f}★ vs {analysis.mean_compound:+.2f} VADER</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with k3:
+    st.markdown(
+        f"""
+        <div class="kpi-card">
+            <div class="kpi-title">Negative Share</div>
+            <div class="kpi-num" style="color:#D64545;">{analysis.negative_pct:.0f}%</div>
+            <div class="kpi-sub">{analysis.positive_pct:.0f}% pos • {analysis.neutral_pct:.0f}% neu</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+with k4:
+    st.markdown(
+        f"""
+        <div class="kpi-card">
+            <div class="kpi-title">Rating Mismatches</div>
+            <div class="kpi-num" style="color:#E09F24;">{len(analysis.mismatch_df)}</div>
+            <div class="kpi-sub">{analysis.mismatch_rate:.1f}% of reviews flagged</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+# --- AI / Executive Summary ---
+st.markdown("<div class='section-title'>AI Analyst Summary &amp; Buying Advice</div>", unsafe_allow_html=True)
+if insight.status_message:
+    st.caption(insight.status_message)
+
+st.markdown(
+    f"""
+    <div class="insight-box">
+        <div style="font-size:1.05rem;font-weight:800;color:#0B2239;margin-bottom:0.25rem;">{insight.headline}</div>
+        <div style="color:#334155;font-size:0.93rem;">{insight.verdict_reason}</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+s_col, c_col, b_col = st.columns(3)
+with s_col:
+    st.markdown("**Top Praises**")
+    for item in insight.strengths:
+        st.markdown(f"- ✅ {item}")
+with c_col:
+    st.markdown("**Top Complaints**")
+    for item in insight.concerns:
+        st.markdown(f"- ⚠️ {item}")
+with b_col:
+    st.markdown("**Quick Guidance**")
+    st.markdown(f"- **Buy if:** {insight.who_should_buy}")
+    st.markdown(f"- **Skip if:** {insight.who_should_avoid}")
+    st.markdown(f"- **Mismatch check:** {insight.mismatch_note}")
+
+# --- Charts Row 1 (Slide 6) ---
+st.markdown("<div class='section-title'>Sentiment &amp; Rating Distribution</div>", unsafe_allow_html=True)
+r1c1, r1c2 = st.columns(2)
+with r1c1:
+    fig_donut = make_sentiment_donut(analysis)
+    st.pyplot(fig_donut, width="stretch")
+    plt.close(fig_donut)
+with r1c2:
+    fig_bar = make_rating_bar(analysis)
+    st.pyplot(fig_bar, width="stretch")
+    plt.close(fig_bar)
+
+# --- Charts Row 2 (Slide 4 & Slide 7) ---
+st.markdown("<div class='section-title'>Mismatch Heatmap &amp; Dissatisfaction Drivers</div>", unsafe_allow_html=True)
+r2c1, r2c2 = st.columns(2)
+with r2c1:
+    fig_hm = make_mismatch_heatmap(analysis)
+    st.pyplot(fig_hm, width="stretch")
+    plt.close(fig_hm)
+with r2c2:
+    fig_drv = make_driver_chart(analysis)
+    st.pyplot(fig_drv, width="stretch")
+    plt.close(fig_drv)
+
+# --- Row 3: Word Clouds ---
+st.markdown("<div class='section-title'>Word Clouds — Positive vs. Negative Reviews</div>", unsafe_allow_html=True)
+wc1, wc2 = st.columns(2)
+pos_texts = analysis.df[analysis.df["sentiment"] == "Positive"]["kw_text"].tolist()
+neg_texts = analysis.df[analysis.df["sentiment"] == "Negative"]["kw_text"].tolist()
+with wc1:
+    fig_wc_pos = make_wordcloud_figure(pos_texts, "Frequent Words in Positive Reviews", colormap="Greens")
+    st.pyplot(fig_wc_pos, width="stretch")
+    plt.close(fig_wc_pos)
+with wc2:
+    fig_wc_neg = make_wordcloud_figure(neg_texts, "Frequent Words in Negative Reviews", colormap="Reds")
+    st.pyplot(fig_wc_neg, width="stretch")
+    plt.close(fig_wc_neg)
+
+# --- Mismatch Explorer & Review Table ---
+with st.expander(f"Flagged Rating-vs-Text Mismatches ({len(analysis.mismatch_df)})", expanded=len(analysis.mismatch_df) > 0):
+    if analysis.mismatch_df.empty:
+        st.write("No strong mismatches detected.")
+    else:
+        st.dataframe(
+            analysis.mismatch_df[["rating", "sentiment", "compound", "mismatch_type", "title", "text"]],
+            width="stretch",
+            hide_index=True,
+        )
+
+with st.expander("Explore All Analyzed Reviews"):
+    filter_sent = st.multiselect(
+        "Filter by sentiment",
+        options=["Positive", "Neutral", "Negative"],
+        default=["Positive", "Neutral", "Negative"],
+    )
+    filtered = analysis.df[analysis.df["sentiment"].isin(filter_sent)].copy()
+    filtered["aspects"] = filtered["aspects"].apply(lambda lst: ", ".join(lst))
+    st.dataframe(
+        filtered[["date", "rating", "sentiment", "compound", "aspects", "title", "text"]],
+        width="stretch",
+        hide_index=True,
+    )
+
+if bundle.note:
+    st.caption(f"Data transparency note: {bundle.note}")

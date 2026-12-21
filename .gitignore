@@ -1,0 +1,15 @@
+# Python / Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Secrets & Local Runtime Cache
+.env
+data/sentify_cache.db
+data/test_cache.db
+
+# OS / Editor
+.DS_Store
+Thumbs.db

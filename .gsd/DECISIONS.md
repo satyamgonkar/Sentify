@@ -56,6 +56,13 @@
 - **Decision**: Remove the entire Streamlit sidebar, hide sidebar chrome via CSS, and load keys strictly from server-side `.env` / `st.secrets`. Clean user-facing labels to `Live` / `Cached` / `Demo Catalog` and `AI Summary` / `Instant Summary`.
 - **Consequences**: Clean consumer-ready URL-only UI on both Web and Android APK.
 
+## [DEC-009] SemVer & Android `versionCode` Versioning Rule
+**Date**: 2026-12-22
+**Status**: Accepted
+- **Context**: `VERSION` held stale starter value `1.6.0` while Android, workflow tags, `app.py`, `inhencement.md`, and `.gsd/` tracked versions separately.
+- **Decision**: Standardize `MAJOR.MINOR.PATCH` in `VERSION` (synced to `1.0.2`), increment Android `versionCode` strictly by `+1` per APK build, skip bumps for docs/GSD-only edits, and enforce a multi-file sync checklist in `PROJECT_RULES.md` + `.gemini/GEMINI.md`.
+- **Consequences**: Consistent version numbers across codebase, APK releases, changelog, and GSD state.
+
 ---
 
 *Last updated: 2026-12-21*

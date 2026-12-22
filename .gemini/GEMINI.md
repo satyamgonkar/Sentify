@@ -31,9 +31,10 @@ This file provides Gemini-specific integration. For the complete methodology, se
 3. Verify `.gsd/SPEC.md` is `FINALIZED` before writing new implementation code.
 
 **After completing work or making decisions:**
-1. Update `.gsd/STATE.md` (timestamp, Last Action, proof output, Next Steps).
-2. Update `.gsd/ROADMAP.md` / `.gsd/REQUIREMENTS.md` / `.gsd/TODO.md` if any status changed.
-3. Log significant architectural choices in `.gsd/DECISIONS.md` and brief session notes in `.gsd/JOURNAL.md`.
+1. Follow the **Versioning & Release Protocol** in `PROJECT_RULES.md` whenever shipping code or Android changes (bump `VERSION`, increment Android `versionCode`, sync `build.gradle.kts`, `build-apk.yml`, `app.py` URL, and `inhencement.md`; skip bumps for docs/GSD-only edits).
+2. Update `.gsd/STATE.md` (timestamp, Last Action, proof output, Next Steps).
+3. Update `.gsd/ROADMAP.md` / `.gsd/REQUIREMENTS.md` / `.gsd/TODO.md` if any status changed.
+4. Log significant architectural choices in `.gsd/DECISIONS.md` and brief session notes in `.gsd/JOURNAL.md`.
 
 ---
 

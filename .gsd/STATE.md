@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Added native Android shimmering skeleton loading overlay (`skeletonOverlay` in `activity_main.xml` + `MainActivity.kt`, `versionCode 5`) matching Sentify's layout, showing instantly at 0ms on app open/refresh and cross-fading smoothly once `[data-testid="stMain"]` mounts. Previous build `ad50ff7` confirmed green ✅.
+Saved canonical **Versioning & Release Protocol** into `PROJECT_RULES.md`, `.gemini/GEMINI.md`, and `.gsd/DECISIONS.md` (`DEC-009`), and synced `VERSION` (`1.6.0` → `1.0.2`) and `.gsd/ROADMAP.md` (`1.0.2`).
 
 ## Completed & Verified (Proof)
 

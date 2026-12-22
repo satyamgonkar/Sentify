@@ -299,6 +299,33 @@ After understanding a file:
 
 ---
 
+## Versioning & Release Protocol
+
+**Single Source of Truth:** `VERSION` holds the active Sentify version in Semantic Versioning format (`MAJOR.MINOR.PATCH`, no `v` prefix).
+
+### When to Bump
+
+| Change Scope | Bump | Example |
+|---|---|---|
+| Bug fix, CSS/copy tweak, Android wrapper fix | `PATCH` (+0.0.1) | `1.0.2` → `1.0.3` |
+| New user-facing feature, platform, or chart | `MINOR` (+0.1.0) | `1.0.2` → `1.1.0` |
+| Breaking rewrite or major platform migration | `MAJOR` (+1.0.0) | `1.0.2` → `2.0.0` |
+| Docs-only / `.gsd/`-only updates | **No bump** | Keep current |
+
+### Android `versionCode` Rule
+- `android/app/build.gradle.kts` **`versionCode` MUST strictly increase by `+1`** on every Android APK change (`5 → 6`). Never reuse or decrease `versionCode`.
+
+### Mandatory Sync Checklist (On Every Code / APK Bump)
+Update all applicable targets together in the same change/commit:
+1. `VERSION` → `X.Y.Z`
+2. `android/app/build.gradle.kts` → `versionName = "X.Y.Z"` and `versionCode = <prev + 1>` (when `android/` changes or shipping an APK)
+3. `.github/workflows/build-apk.yml` → `tag_name: vX.Y.Z` and `name: Sentify Android App vX.Y.Z` (when shipping an APK)
+4. `app.py` → update `LATEST_APK_DIRECT_URL` and legacy update dialog label (when shipping an APK)
+5. `inhencement.md` → add/update `## \`vX.Y.Z\` — YYYY-MM-DD` entry summarizing changes
+6. `.gsd/ROADMAP.md` (`version: X.Y.Z`) and `.gsd/STATE.md`
+
+---
+
 ## Quick Reference
 
 ```

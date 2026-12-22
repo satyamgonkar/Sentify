@@ -14,7 +14,7 @@ A complete record of what changed in every version of **Sentify** (newest first)
 
 ### Fixes
 - **Iframe Sandbox Link Compatibility (`77b955c`, `75615d1`, `2bf28bd`):** Tested `target="_self"` / `target="_top"` / `target="_blank"` behavior inside sandboxed mobile WebViews and settled on real HTML `<a target="_blank" rel="noopener noreferrer">` links pointing to direct `v1.0.1` release assets.
-- **Cleaner Update Modal (`75615d1`):** Removed the extra copy-link box for a simpler, mobile-friendly layout.
+- **Cleaner Update Modal (`75615d1`):** Replaced the visible release link/copy box with a hidden-URL **`📋 Copy Link`** button (with venom animation + Clipboard API / `execCommand` fallback) that switches to **`✅ Copied! Paste it in your browser`** once copied successfully.
 
 ---
 

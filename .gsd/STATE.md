@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Created `inhencement.md` documenting exact changes, fixes, and enhancements across `v1.0.0`, `v1.0.1`, and `v1.0.2` (verified against `git log`).
+Replaced `"Open Release Page in Browser"` inside `show_update_dialog()` with a venom-animated **`📋 Copy Link`** button (`components.html`, full URL hidden) that copies the direct `v1.0.1` APK link via Clipboard API + `execCommand` fallback and swaps to **`✅ Copied! Paste it in your browser`** only after copy succeeds.
 
 ## Completed & Verified (Proof)
 

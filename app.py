@@ -6,6 +6,7 @@ import os
 
 import matplotlib.pyplot as plt
 import streamlit as st
+import streamlit.components.v1 as components
 from dotenv import load_dotenv
 
 from src.analyzer import analyze_product
@@ -354,12 +355,7 @@ def _is_legacy_streamlit_host() -> bool:
 
 @st.dialog("Update Available (v1.0.1)")
 def show_update_dialog() -> None:
-    """Prompt users on the old v1.0.0 APK / legacy host to install the new APK.
-
-    Uses <a target="_top"> to break out of Streamlit Cloud's iframe so Android
-    WebView's shouldOverrideUrlLoading intercepts the top-level navigation and
-    hands it straight to Chrome (avoiding ERR_BLOCKED_BY_RESPONSE inside the iframe).
-    """
+    """Prompt users on the old v1.0.0 APK / legacy host to install the new APK."""
     st.markdown(
         f"""
         <div style="text-align:center;margin-bottom:0.85rem;">
@@ -374,12 +370,136 @@ def show_update_dialog() -> None:
         <a href="{LATEST_APK_DIRECT_URL}" target="_blank" rel="noopener noreferrer" class="venom-btn venom-primary">
             ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.1)
         </a>
-        <a href="{LATEST_RELEASE_PAGE_URL}" target="_blank" rel="noopener noreferrer" class="venom-btn venom-secondary">
-            📦&nbsp;&nbsp;Open Release Page in Browser
-        </a>
         """,
         unsafe_allow_html=True,
     )
+    copy_button_html = f"""
+    <style>
+      * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+      html, body {{ background: transparent; overflow: hidden; }}
+      @keyframes venomPulse {{
+        0% {{ transform: translate(-50%, -50%) scale(0); opacity: 0.65; }}
+        100% {{ transform: translate(-50%, -50%) scale(3.4); opacity: 0; }}
+      }}
+      #copyWrap {{ width: 100%; padding: 2px 0; }}
+      #copyBtn {{
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        padding: 0.68rem 1rem;
+        border-radius: 10px;
+        border: 1px solid #CBD5E1;
+        background: #F8FAFC;
+        color: #0B2239;
+        font-weight: 600;
+        font-size: 0.93rem;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+                    background 0.22s ease, color 0.18s ease, box-shadow 0.22s ease;
+      }}
+      #copyBtn::after {{
+        content: "";
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 110px; height: 110px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(11,34,57,0.42) 0%, rgba(20,160,152,0.32) 55%, rgba(20,160,152,0) 72%);
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        pointer-events: none;
+      }}
+      #copyBtn:hover {{
+        background: linear-gradient(125deg, #0B2239 0%, #123B5D 55%, #14A098 100%);
+        color: #FFFFFF;
+        border-color: #14A098;
+      }}
+      #copyBtn:active {{
+        transform: scale(0.95);
+        box-shadow: 0 0 0 6px rgba(20, 160, 152, 0.28);
+      }}
+      #copyBtn:active::after {{
+        animation: venomPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }}
+      #copiedMsg {{
+        display: none;
+        width: 100%;
+        text-align: center;
+        padding: 0.72rem 1rem;
+        border-radius: 10px;
+        background: #DCFCE7;
+        border: 1px solid #86EFAC;
+        color: #166534;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }}
+      #errMsg {{
+        display: none;
+        width: 100%;
+        text-align: center;
+        padding: 0.62rem 1rem;
+        border-radius: 10px;
+        background: #FEF3C7;
+        border: 1px solid #FCD34D;
+        color: #92400E;
+        font-weight: 600;
+        font-size: 0.85rem;
+      }}
+    </style>
+    <div id="copyWrap">
+      <button id="copyBtn" type="button">📋&nbsp;&nbsp;Copy Link</button>
+      <div id="copiedMsg">✅&nbsp;&nbsp;Copied! Paste it in your browser</div>
+      <div id="errMsg">⚠️&nbsp;&nbsp;Could not copy — please try again</div>
+    </div>
+    <script>
+      (function () {{
+        const url = "{LATEST_APK_DIRECT_URL}";
+        const btn = document.getElementById("copyBtn");
+        const ok = document.getElementById("copiedMsg");
+        const err = document.getElementById("errMsg");
+
+        function showSuccess() {{
+          btn.style.display = "none";
+          err.style.display = "none";
+          ok.style.display = "block";
+        }}
+
+        function fallbackCopy() {{
+          try {{
+            const ta = document.createElement("textarea");
+            ta.value = url;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, url.length);
+            const copied = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (copied) {{
+              showSuccess();
+            }} else {{
+              err.style.display = "block";
+            }}
+          }} catch (e) {{
+            err.style.display = "block";
+          }}
+        }}
+
+        btn.addEventListener("click", function () {{
+          err.style.display = "none";
+          if (navigator.clipboard && window.isSecureContext) {{
+            navigator.clipboard.writeText(url).then(showSuccess).catch(fallbackCopy);
+          }} else {{
+            fallbackCopy();
+          }}
+        }});
+      }})();
+    </script>
+    """
+    components.html(copy_button_html, height=58, scrolling=False)
     if st.button("Maybe Later", width="stretch"):
         st.rerun()
 

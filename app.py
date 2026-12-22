@@ -194,17 +194,17 @@ force_refresh_reviews = False
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
 
-@st.dialog("Support Us")
+@st.dialog("Welcome to Sentify")
 def show_support_dialog() -> None:
-    """Welcome popup inviting users to follow and support the creator."""
+    """Welcome popup greeting arriving users and inviting them to support us."""
     st.markdown(
         """
         <div style="text-align:center;margin-bottom:0.8rem;">
-            <p style="font-size:1rem;color:#0B2239;margin:0 0 0.35rem 0;">
-                <b>Thank you for using Sentify!</b>
+            <p style="font-size:1.05rem;color:#0B2239;margin:0 0 0.35rem 0;">
+                <b>Hey, welcome aboard! 👋</b>
             </p>
             <p style="font-size:0.9rem;color:#64748B;margin:0;">
-                If you find Sentify helpful, please support us by following &amp; connecting below:
+                You're about to uncover the real story behind product ratings. Support us &amp; stay connected for updates:
             </p>
         </div>
         """,
@@ -214,7 +214,7 @@ def show_support_dialog() -> None:
     st.link_button("💻  GitHub — @satyamgonkar", "https://github.com/satyamgonkar", width="stretch")
     st.link_button("🔗  LinkedIn — Satyam Gonkar", "https://www.linkedin.com/in/satyamgonkar/", width="stretch")
     st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
-    if st.button("Continue to Sentify", type="primary", width="stretch"):
+    if st.button("Get Started →", type="primary", width="stretch"):
         st.rerun()
 
 

@@ -15,7 +15,7 @@ updated: 2026-12-22T10:27:00+05:30
 
 ## Last Action
 
-Updated modal CSS in `app.py` to vertically & horizontally center the `@st.dialog("Support Us")` popup with generous mobile edge padding (`calc(100vw - 3rem)` on mobile, `1.5rem` outer margin, rounded floating card) plus balanced `.block-container` mobile padding.
+Rewrote the opening popup copy in `app.py` from goodbye-style text to welcoming arrival copy (*"Welcome to Sentify"* / *"Hey, welcome aboard! 👋"* / *"Get Started →"*).
 
 ## Completed & Verified (Proof)
 

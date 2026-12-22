@@ -201,6 +201,47 @@ force_refresh_reviews = False
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
 
+LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/latest/download/Sentify.apk"
+LATEST_RELEASE_PAGE_URL = "https://github.com/satyamgonkar/Sentify/releases/latest"
+
+
+def _is_legacy_streamlit_host() -> bool:
+    """Detect the old Streamlit Cloud host (used by pre-v1.0.1 installed APKs)."""
+    try:
+        headers = st.context.headers
+        host_values = " ".join(
+            str(headers.get(name, ""))
+            for name in ("host", "x-forwarded-host", "origin", "referer", "Host", "X-Forwarded-Host", "Origin", "Referer")
+        ).lower()
+        return "streamlit.app" in host_values
+    except Exception:  # noqa: BLE001 - headers unavailable in bare AppTest mode
+        return False
+
+
+@st.dialog("Update Available (v1.0.1)")
+def show_update_dialog() -> None:
+    """Prompt users on the old v1.0.0 APK / legacy host to install the new APK."""
+    st.markdown(
+        """
+        <div style="text-align:center;margin-bottom:0.85rem;">
+            <p style="font-size:1.05rem;color:#0B2239;margin:0 0 0.4rem 0;">
+                <b>New Sentify APK is ready! 🚀</b>
+            </p>
+            <p style="font-size:0.9rem;color:#64748B;margin:0;">
+                You're running an older version of Sentify. Update to <b>v1.0.1</b> for the latest, cleanest app experience.
+                <br><span style="font-size:0.82rem;">(If Android asks, uninstall the old app once before installing the update.)</span>
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.link_button("⬇️  Download Sentify APK (v1.0.1)", LATEST_APK_DIRECT_URL, type="primary", width="stretch")
+    st.link_button("📦  View Release Page", LATEST_RELEASE_PAGE_URL, width="stretch")
+    st.markdown("<div style='height:0.25rem;'></div>", unsafe_allow_html=True)
+    if st.button("Maybe Later", width="stretch"):
+        st.rerun()
+
+
 @st.dialog("Welcome to Sentify")
 def show_support_dialog() -> None:
     """Welcome popup greeting arriving users and inviting them to support us."""
@@ -227,7 +268,10 @@ def show_support_dialog() -> None:
 
 if "support_popup_shown" not in st.session_state:
     st.session_state["support_popup_shown"] = True
-    show_support_dialog()
+    if _is_legacy_streamlit_host():
+        show_update_dialog()
+    else:
+        show_support_dialog()
 
 # --- Hero Header ---
 st.markdown(

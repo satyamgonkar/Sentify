@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-User confirmed GitHub Actions **`Sentify.apk` `v1.0.1`** build (pointing to badge-free Render deployment) finished **green ✅**.
+Added automatic legacy-host detection (`_is_legacy_streamlit_host()`) in `app.py` so users opening the old `v1.0.0` APK (`*.streamlit.app`) see a centered **`Update Available (v1.0.1)`** popup with direct APK download link instead of the Support Us popup, while `v1.0.1` / Render users continue seeing the normal **`Welcome to Sentify`** popup.
 
 ## Completed & Verified (Proof)
 

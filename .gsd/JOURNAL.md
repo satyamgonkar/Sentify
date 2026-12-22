@@ -29,3 +29,10 @@ Read `.gsd/STATE.md` and `.gsd/TODO.md`, then proceed with Phase 5 (live preview
 - Added `.streamlit/config.toml`, `st.secrets` support, mobile CSS, and deploy guide (`1a28325`).
 - Deployed live at `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`.
 - Built Kotlin Android WebView wrapper (`android/`) + GitHub Actions workflow (`06319e0`); **Build Sentify Android APK** succeeded green on first run and published `Sentify.apk` to `https://github.com/satyamgonkar/Sentify/releases/latest`.
+
+## 2026-12-22 — Session 2: End-User Polish & Badge-Free Render Migration
+- Rewrote `README.md` focused solely on Sentify (no third-party tool mentions or hosting URLs).
+- Removed API-key sidebar from `app.py` (`DEC-008`), added centered mobile-spaced *"Welcome to Sentify"* popup with Instagram, GitHub & LinkedIn links.
+- Added `Dockerfile`, `.dockerignore`, and `render.yaml` Blueprint (`region: singapore`).
+- Deployed live badge-free container at `https://sentify-1qxm.onrender.com` (`/_stcore/health` → `HTTP 200 ok`).
+- Updated `MainActivity.kt` & workflow to **`v1.0.1` (`versionCode 2`)**; GitHub Actions APK build succeeded **green ✅**.

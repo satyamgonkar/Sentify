@@ -137,6 +137,140 @@ CUSTOM_CSS = """
     div[data-testid="stDialog"] [data-testid="stDialogContent"] {
         padding: 1.1rem 1.2rem 1.25rem 1.2rem !important;
     }
+    /* --- Venom liquid-sheen & ripple animation for all buttons --- */
+    @keyframes venomPulse {
+        0% { transform: translate(-50%, -50%) scale(0); opacity: 0.65; }
+        100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+    }
+    @keyframes venomIdleSheen {
+        0%, 65% { transform: translateX(-140%) skewX(-22deg); }
+        100% { transform: translateX(220%) skewX(-22deg); }
+    }
+    .venom-btn,
+    div.stButton > button {
+        position: relative !important;
+        overflow: hidden !important;
+        isolation: isolate;
+        cursor: pointer !important;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+            transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+            box-shadow 0.22s ease,
+            background 0.22s ease,
+            border-color 0.22s ease,
+            color 0.18s ease !important;
+    }
+    .venom-btn::before,
+    div.stButton > button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 48%;
+        height: 100%;
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.28) 50%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        transform: translateX(-140%) skewX(-22deg);
+        pointer-events: none;
+        z-index: 1;
+    }
+    .venom-btn::after,
+    div.stButton > button::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(11, 34, 57, 0.42) 0%, rgba(20, 160, 152, 0.32) 55%, rgba(20, 160, 152, 0) 72%);
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .venom-btn:hover::before,
+    div.stButton > button:hover::before {
+        transform: translateX(240%) skewX(-22deg);
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .venom-btn:active,
+    div.stButton > button:active {
+        transform: scale(0.95) !important;
+        box-shadow: 0 0 0 7px rgba(20, 160, 152, 0.28), 0 8px 22px rgba(11, 34, 57, 0.36) !important;
+    }
+    .venom-btn:active::after,
+    .venom-btn:focus-visible::after,
+    div.stButton > button:active::after,
+    div.stButton > button:focus-visible::after {
+        animation: venomPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .venom-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        text-decoration: none !important;
+        border-radius: 10px;
+        box-sizing: border-box;
+        margin-bottom: 0.55rem;
+    }
+    .venom-primary {
+        background: linear-gradient(125deg, #0B2239 0%, #14A098 100%) !important;
+        color: #FFFFFF !important;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.74rem 1rem;
+        border: none;
+        box-shadow: 0 4px 14px rgba(20, 160, 152, 0.32);
+    }
+    .venom-primary::before {
+        animation: venomIdleSheen 3.8s ease-in-out infinite;
+    }
+    .venom-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 22px rgba(11, 34, 57, 0.28), 0 0 0 2px rgba(20, 160, 152, 0.35);
+    }
+    .venom-secondary {
+        background: #F8FAFC;
+        color: #0B2239 !important;
+        border: 1px solid #CBD5E1;
+        font-weight: 600;
+        font-size: 0.92rem;
+        padding: 0.66rem 1rem;
+    }
+    .venom-secondary:hover,
+    .venom-secondary:active {
+        background: linear-gradient(125deg, #0B2239 0%, #123B5D 55%, #14A098 100%) !important;
+        color: #FFFFFF !important;
+        border-color: #14A098 !important;
+    }
+    div.stButton > button:hover {
+        transform: translateY(-1px);
+        border-color: #14A098 !important;
+        box-shadow: 0 5px 14px rgba(11, 34, 57, 0.14);
+    }
+    div.stButton > button[kind="primary"] {
+        background: linear-gradient(125deg, #0B2239 0%, #14A098 100%) !important;
+        border: none !important;
+        color: #FFFFFF !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 14px rgba(20, 160, 152, 0.28);
+    }
+    div.stButton > button[kind="primary"]::before {
+        animation: venomIdleSheen 4.2s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .venom-btn, div.stButton > button,
+        .venom-btn::before, .venom-btn::after,
+        div.stButton > button::before, div.stButton > button::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
     @media (max-width: 768px) {
         .block-container {
             padding-left: 1.15rem !important;
@@ -237,16 +371,10 @@ def show_update_dialog() -> None:
                 <br><span style="font-size:0.82rem;">(If Android asks, uninstall the old app once before installing the update.)</span>
             </p>
         </div>
-        <a href="{LATEST_APK_DIRECT_URL}" target="_top"
-           style="display:block;width:100%;text-align:center;background:#14A098;color:#FFFFFF;
-                  font-weight:700;font-size:0.95rem;padding:0.72rem 1rem;border-radius:10px;
-                  text-decoration:none;margin-bottom:0.55rem;box-sizing:border-box;">
+        <a href="{LATEST_APK_DIRECT_URL}" target="_top" class="venom-btn venom-primary">
             ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.1)
         </a>
-        <a href="{LATEST_RELEASE_PAGE_URL}" target="_top"
-           style="display:block;width:100%;text-align:center;background:#F1F5F9;color:#0B2239;
-                  border:1px solid #CBD5E1;font-weight:600;font-size:0.9rem;padding:0.65rem 1rem;
-                  border-radius:10px;text-decoration:none;margin-bottom:0.55rem;box-sizing:border-box;">
+        <a href="{LATEST_RELEASE_PAGE_URL}" target="_top" class="venom-btn venom-secondary">
             📦&nbsp;&nbsp;Open Release Page in Browser
         </a>
         """,
@@ -259,13 +387,8 @@ def show_update_dialog() -> None:
 @st.dialog("Welcome to Sentify")
 def show_support_dialog() -> None:
     """Welcome popup greeting arriving users and inviting them to support us."""
-    btn_style = (
-        "display:block;width:100%;text-align:center;background:#F8FAFC;color:#0B2239;"
-        "border:1px solid #CBD5E1;font-weight:600;font-size:0.93rem;padding:0.65rem 1rem;"
-        "border-radius:10px;text-decoration:none;margin-bottom:0.5rem;box-sizing:border-box;"
-    )
     st.markdown(
-        f"""
+        """
         <div style="text-align:center;margin-bottom:0.8rem;">
             <p style="font-size:1.05rem;color:#0B2239;margin:0 0 0.35rem 0;">
                 <b>Hey, welcome aboard! 👋</b>
@@ -274,13 +397,13 @@ def show_support_dialog() -> None:
                 You're about to uncover the real story behind product ratings. Support us &amp; stay connected for updates:
             </p>
         </div>
-        <a href="https://www.instagram.com/it.sattyam/" target="_top" style="{btn_style}">
+        <a href="https://www.instagram.com/it.sattyam/" target="_top" class="venom-btn venom-secondary">
             📸&nbsp;&nbsp;Instagram — @it.sattyam
         </a>
-        <a href="https://github.com/satyamgonkar" target="_top" style="{btn_style}">
+        <a href="https://github.com/satyamgonkar" target="_top" class="venom-btn venom-secondary">
             💻&nbsp;&nbsp;GitHub — @satyamgonkar
         </a>
-        <a href="https://www.linkedin.com/in/satyamgonkar/" target="_top" style="{btn_style}">
+        <a href="https://www.linkedin.com/in/satyamgonkar/" target="_top" class="venom-btn venom-secondary">
             🔗&nbsp;&nbsp;LinkedIn — Satyam Gonkar
         </a>
         <div style="height:0.35rem;"></div>

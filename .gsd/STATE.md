@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Fixed `ERR_BLOCKED_BY_RESPONSE` inside Streamlit Cloud's iframe by switching modal links from `target="_self"` to `target="_top"` (forcing top-level navigation so Android WebView opens Chrome), switched APK/release links to direct `v1.0.1` URLs, and removed the copy-link box.
+Added sleek venom liquid-sheen sweep, radial click/tap ripple burst, dark-navy-to-teal ink hover/active morph, and press-scale feedback across all Streamlit buttons and modal links (`.venom-btn`, `.venom-primary`, `.venom-secondary`) in `app.py`, with `prefers-reduced-motion` support.
 
 ## Completed & Verified (Proof)
 

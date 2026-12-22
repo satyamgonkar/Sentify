@@ -5,10 +5,14 @@ A complete record of what changed in every version of **Sentify** (newest first)
 ---
 
 ## `v1.0.4` — 2026-12-22 *(Latest)*
-**Theme:** Clean Link-Only Landing UI
+**Theme:** Pure Live Link-Only App, Polished Venom Animations & Always-Fresh Data
 
-### Enhancements
-- **Removed Quick Demo Product Links (`app.py`, `live_api.py`):** Removed all 6 demo product buttons from the landing screen so end users see only the clean URL input, **Analyze Product**, and **Support Us** button (with a `↩ Clear Link` button once a URL is active).
+### Changes
+1. **Removed Quick Demo Products:** Removed demo product buttons, `IndexedCatalogAdapter` runtime wiring from `app.py`, and demo grid placeholders from the native Android skeleton loader (`activity_main.xml`).
+2. **Clean Input Placeholder:** Set the product-link input placeholder strictly to **`ENTER THE LINK`**.
+3. **Amazon & Flipkart Only:** Removed Meesho references everywhere across the codebase, docs, and catalog.
+4. **Animations Paired with Venom Buttons:** Added flowing gradient hero (`heroFlow`), smooth card entrance (`sentifyFadeUp`), hover lift + teal glow on verdict/KPI/insight cards, and `z-index: 2` layering so button venom sheen sweeps cleanly behind button text.
+5. **Always-Fresh Database & App Loads (No Swipe-to-Refresh):** Enabled SQLite `WAL` mode + `10s` timeout in `src/cache.py` (reads directly from DB on every request, zero in-memory row cache), plus Android `LOAD_NO_CACHE`, `clearCache(true)`, `clearHistory()`, and a cache-busting launch URL (`?_t=<timestamp>`) in `MainActivity.kt` (`versionCode 7`) so every new user immediately sees updates without refreshing or swipe-to-refresh.
 
 ---
 

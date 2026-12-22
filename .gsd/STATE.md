@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-22T11:04:30+05:30
+updated: 2026-12-22T12:50:00+05:30
 ---
 
 # Project State
@@ -7,15 +7,20 @@ updated: 2026-12-22T11:04:30+05:30
 ## Current Position
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
-**Phase:** 7 - Badge-Free Container Hosting (Render)
-**Status:** complete (Web live on Render + `Sentify.apk` v1.0.1 build GREEN!)
+**Phase:** 7 - Badge-Free Container Hosting & v1.0.4 Release
+**Status:** releasing (`v1.0.4`, `versionCode 7` pushed — triggering Render + GitHub Actions APK build!)
 **Live URL:** https://sentify-1qxm.onrender.com
 **APK Releases URL:** https://github.com/satyamgonkar/Sentify/releases/latest
-**Plan:** All core phases (1–4, 6–7) complete; only optional Plan 5.3 (Kaggle CSV / presentation slide polish) remains
+**Plan:** Verify `v1.0.4` GitHub Actions APK build & Render deploy turn green
 
 ## Last Action
 
-Removed Quick Demo Product Links from `app.py` and updated `live_api.py` / empty-state copy for a pure link-only consumer UI; bumped web version to **`1.0.4`** in `VERSION`, `inhencement.md`, and `.gsd/ROADMAP.md` (Android `v1.0.3` unchanged).
+Shipped **`v1.0.4` (`versionCode 7`)** covering all 5 user requirements:
+1. Removed Quick Demo Products from `app.py` runtime and Android skeleton loader.
+2. Trimmed placeholder strictly to **`ENTER THE LINK`**.
+3. Verified **0** Meesho references across the entire repo (Amazon & Flipkart only).
+4. Added smooth `sentifyFadeUp`, `heroFlow`, card hover glow, and `z-index: 2` text layering paired with venom button animations.
+5. Enabled SQLite WAL mode + `10s` timeout (`src/cache.py`) and cache-busting cold launch (`?_t=<ms>`, `LOAD_NO_CACHE`, `clearCache`, `clearHistory`, NO `SwipeRefreshLayout`) in `MainActivity.kt` so new users always see updated DB/server state immediately.
 
 ## Completed & Verified (Proof)
 

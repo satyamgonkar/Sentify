@@ -12,7 +12,6 @@ from dotenv import load_dotenv
 from src.analyzer import analyze_product
 from src.cache import SentifyCache
 from src.fetchers.base import FetchError
-from src.fetchers.demo_catalog import IndexedCatalogAdapter
 from src.fetchers.live_api import LiveAPIAdapter
 from src.gemini_insights import DEFAULT_GEMINI_MODEL, generate_gemini_insight
 from src.url_parser import parse_product_url
@@ -46,13 +45,24 @@ CUSTOM_CSS = """
         display: none !important;
         visibility: hidden !important;
     }
+    @keyframes heroFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes sentifyFadeUp {
+        0% { opacity: 0; transform: translateY(14px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
     .sentify-hero {
-        background: linear-gradient(125deg, #0B2239 0%, #123B5D 65%, #14A098 100%);
+        background: linear-gradient(125deg, #0B2239 0%, #123B5D 48%, #14A098 100%);
+        background-size: 200% 200%;
+        animation: sentifyFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1), heroFlow 9s ease-in-out infinite;
         color: white;
         padding: 1.6rem 2rem;
         border-radius: 16px;
         margin-bottom: 1.2rem;
-        box-shadow: 0 8px 24px rgba(11, 34, 57, 0.14);
+        box-shadow: 0 8px 24px rgba(11, 34, 57, 0.16);
     }
     .sentify-hero h1 {
         color: white !important;
@@ -72,6 +82,12 @@ CUSTOM_CSS = """
         color: white;
         box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
         height: 100%;
+        animation: sentifyFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .verdict-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(11, 34, 57, 0.18);
     }
     .verdict-GOOD { background: linear-gradient(135deg, #1E9B55, #147A40); }
     .verdict-AVERAGE { background: linear-gradient(135deg, #E09F24, #C17F0E); }
@@ -85,6 +101,13 @@ CUSTOM_CSS = """
         padding: 1rem 1.15rem;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         height: 100%;
+        animation: sentifyFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .kpi-card:hover {
+        transform: translateY(-2px);
+        border-color: #14A098;
+        box-shadow: 0 8px 20px rgba(20, 160, 152, 0.14);
     }
     .kpi-title { color: #64748B; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
     .kpi-num { color: #0B2239; font-size: 1.65rem; font-weight: 800; line-height: 1.15; }
@@ -110,6 +133,11 @@ CUSTOM_CSS = """
         padding: 1.1rem 1.3rem;
         margin-top: 0.8rem;
         margin-bottom: 1rem;
+        animation: sentifyFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: box-shadow 0.22s ease;
+    }
+    .insight-box:hover {
+        box-shadow: 0 6px 18px rgba(11, 34, 57, 0.08);
     }
     .section-title {
         color: #0B2239;
@@ -159,6 +187,12 @@ CUSTOM_CSS = """
             background 0.22s ease,
             border-color 0.22s ease,
             color 0.18s ease !important;
+    }
+    div.stButton > button > div,
+    div.stButton > button p,
+    div.stButton > button span {
+        position: relative;
+        z-index: 2;
     }
     .venom-btn::before,
     div.stButton > button::before {
@@ -265,7 +299,13 @@ CUSTOM_CSS = """
     }
     @media (prefers-reduced-motion: reduce) {
         .venom-btn, div.stButton > button,
-        .venom-btn::before, .venom-btn::after,
+        div.stButton > button > div,
+    div.stButton > button p,
+    div.stButton > button span {
+        position: relative;
+        z-index: 2;
+    }
+    .venom-btn::before, .venom-btn::after,
         div.stButton > button::before, div.stButton > button::after {
             animation: none !important;
             transition: none !important;
@@ -300,16 +340,10 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # Initialize shared resources
 @st.cache_resource
-def _get_catalog() -> IndexedCatalogAdapter:
-    return IndexedCatalogAdapter()
-
-
-@st.cache_resource
 def _get_cache() -> SentifyCache:
     return SentifyCache()
 
 
-catalog = _get_catalog()
 cache = _get_cache()
 
 def _get_config(key: str, default: str = "") -> str:
@@ -333,7 +367,7 @@ selected_model = _get_config("GEMINI_MODEL", DEFAULT_GEMINI_MODEL) or DEFAULT_GE
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
 
-LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/download/v1.0.3/Sentify.apk"
+LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/download/v1.0.4/Sentify.apk"
 
 
 def _is_legacy_streamlit_host() -> bool:
@@ -349,7 +383,7 @@ def _is_legacy_streamlit_host() -> bool:
         return False
 
 
-@st.dialog("Update Available (v1.0.3)")
+@st.dialog("Update Available (v1.0.4)")
 def show_update_dialog() -> None:
     """Prompt users on the old v1.0.0 APK / legacy host to install the new APK."""
     st.markdown(
@@ -359,12 +393,12 @@ def show_update_dialog() -> None:
                 <b>New Sentify APK is ready! 🚀</b>
             </p>
             <p style="font-size:0.9rem;color:#64748B;margin:0;">
-                You're running an older version of Sentify. Update to <b>v1.0.3</b> for the latest, cleanest app experience.
+                You're running an older version of Sentify. Update to <b>v1.0.4</b> for the latest, cleanest app experience.
                 <br><span style="font-size:0.82rem;">(If Android asks, uninstall the old app once before installing the update.)</span>
             </p>
         </div>
         <a href="{LATEST_APK_DIRECT_URL}" target="_blank" rel="noopener noreferrer" class="venom-btn venom-primary">
-            ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.3)
+            ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.4)
         </a>
         """,
         unsafe_allow_html=True,
@@ -563,7 +597,7 @@ with input_col:
     url_text = st.text_input(
         "Product Link (Amazon / Flipkart)",
         value=st.session_state["product_url"],
-        placeholder="ENTER THE LINK ",
+        placeholder="ENTER THE LINK",
         key="url_widget",
     )
 with btn_col:
@@ -609,17 +643,13 @@ if not parsed.is_valid:
     st.error(parsed.error or "Invalid product link.")
     st.stop()
 
-# Step 3: Fetch reviews (Cache -> Indexed Catalog -> SerpApi Live API)
+# Step 3: Fetch reviews (Live SQLite Cache -> Live API)
 bundle = cache.get_bundle(parsed.platform, parsed.product_id or "")
 if bundle is None:
     try:
-        if catalog.has_product(parsed):
-            bundle = catalog.fetch(parsed)
-            cache.set_bundle(bundle)
-        else:
-            with st.spinner(f"Fetching live reviews for {parsed.platform.title()} ({parsed.product_id})..."):
-                bundle = live_api.fetch(parsed)
-            cache.set_bundle(bundle)
+        with st.spinner(f"Fetching live reviews for {parsed.platform.title()} ({parsed.product_id})..."):
+            bundle = live_api.fetch(parsed)
+        cache.set_bundle(bundle)
     except FetchError as err:
         st.warning(f"**Platform Detected:** `{parsed.platform.title()}`  |  **Product ID:** `{parsed.product_id}`" + (f"  |  **Slug:** `{parsed.title_hint}`" if parsed.title_hint else ""))
         st.error(str(err))
@@ -637,7 +667,7 @@ with st.spinner("Cleaning reviews, scoring sentiment, and building diagnostics..
     )
 
 # --- Product Header ---
-source_label = "Cached" if bundle.data_source == "cache" else ("Live" if bundle.data_source == "live_api" else "Demo Catalog")
+source_label = "Cached" if bundle.data_source == "cache" else "Live"
 ai_pill_cls = "pill-green" if insight.source == "gemini_ai" else "pill-amber"
 ai_pill_txt = "AI Summary" if insight.source == "gemini_ai" else "Instant Summary"
 

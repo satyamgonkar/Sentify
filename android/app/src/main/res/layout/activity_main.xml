@@ -82,58 +82,15 @@
                 android:alpha="0.82"
                 android:background="@drawable/skeleton_pill" />
 
-            <!-- Section Label Skeleton -->
+            <!-- Action Row Skeleton -->
             <View
-                android:layout_width="190dp"
-                android:layout_height="12dp"
-                android:layout_marginTop="22dp"
+                android:layout_width="130dp"
+                android:layout_height="34dp"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="end"
                 android:background="@drawable/skeleton_box" />
 
-            <!-- Demo Chips Grid Skeleton Row 1 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/skeleton_box" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/skeleton_box" />
-            </LinearLayout>
-
-            <!-- Demo Chips Grid Skeleton Row 2 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/skeleton_box" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="52dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/skeleton_box" />
-            </LinearLayout>
-
-            <!-- Verdict / Chart Placeholder Skeleton -->
+            <!-- Ready / Verdict Placeholder Skeleton -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="110dp"

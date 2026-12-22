@@ -47,14 +47,19 @@ jobs:
       - name: Publish GitHub Release (latest)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3
-          name: Sentify Android App v1.0.3
+          tag_name: v1.0.4
+          name: Sentify Android App v1.0.4
           body: |
-            Installable Android APK for **Sentify** (E-Commerce Product Sentiment & Rating Analyzer).
+            ### Sentify Android App `v1.0.4`
+            1. Removed Quick Demo Product links from the app and skeleton loader for a pure link-only experience.
+            2. Replaced input placeholder with **`ENTER THE LINK`**.
+            3. Removed Meesho references everywhere (Amazon & Flipkart only).
+            4. Polished smooth entrance, hero flow, and card hover animations paired with venom button animations.
+            5. Fresh-data loading for every new user opening the app (`LOAD_NO_CACHE`, `clearCache`, cache-busting launch URL, SQLite WAL mode) — no manual refresh and no swipe-to-refresh.
 
             ### How to Install
             1. Tap **Sentify.apk** below to download on your Android phone.
-            2. Open the downloaded file and allow **Install unknown apps** if prompted.
+            2. Open the downloaded file and allow **Install unknown apps** if prompted (uninstall any older version once if Android asks).
             3. Launch **Sentify** to analyze product links and view verdicts directly on your phone.
           files: Sentify.apk
           make_latest: "true"

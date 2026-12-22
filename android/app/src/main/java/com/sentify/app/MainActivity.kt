@@ -42,6 +42,10 @@ class MainActivity : AppCompatActivity() {
     private val appUrl = "https://sentify-1qxm.onrender.com/"
     private val appHost = "sentify-1qxm.onrender.com"
 
+    private fun freshAppUrl(): String {
+        return "${appUrl}?_t=${System.currentTimeMillis()}"
+    }
+
     private val wakingRunnable = Runnable {
         if (!skeletonHidden) {
             loadingStatusText.setText(R.string.loading_waking)
@@ -134,7 +138,8 @@ class MainActivity : AppCompatActivity() {
             webView.visibility = View.VISIBLE
             showSkeleton()
             webView.clearCache(true)
-            webView.loadUrl(appUrl)
+            webView.clearHistory()
+            webView.loadUrl(freshAppUrl())
         }
 
         webView.settings.apply {
@@ -258,7 +263,8 @@ class MainActivity : AppCompatActivity() {
         showSkeleton()
         if (savedInstanceState == null) {
             webView.clearCache(true)
-            webView.loadUrl(appUrl)
+            webView.clearHistory()
+            webView.loadUrl(freshAppUrl())
         } else {
             webView.restoreState(savedInstanceState)
             waitForStreamlitMount()

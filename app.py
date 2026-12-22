@@ -559,6 +559,8 @@ if "run_analysis" not in st.session_state:
     st.session_state["run_analysis"] = False
 if "last_scrolled_product" not in st.session_state:
     st.session_state["last_scrolled_product"] = ""
+if "scroll_nonce" not in st.session_state:
+    st.session_state["scroll_nonce"] = 0
 
 input_col, btn_col = st.columns([5, 1.2], vertical_alignment="bottom")
 with input_col:
@@ -691,22 +693,6 @@ st.markdown(
 )
 
 # --- Verdict Banner + KPIs ---
-result_key = f"{bundle.platform}:{bundle.product_id}"
-if st.session_state.get("last_scrolled_product") != result_key:
-    st.session_state["last_scrolled_product"] = result_key
-    components.html(
-        """
-        <script>
-          setTimeout(function () {
-            try {
-              var el = window.parent.document.getElementById("sentify-results");
-              if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-            } catch (e) {}
-          }, 180);
-        </script>
-        """,
-        height=0,
-    )
 
 v_col, k1, k2, k3, k4 = st.columns([1.8, 1, 1, 1, 1])
 with v_col:
@@ -861,3 +847,47 @@ with st.expander("Explore All Analyzed Reviews"):
 
 if bundle.note:
     st.caption(f"Data transparency note: {bundle.note}")
+
+# Trigger smooth auto-scroll AFTER all charts & tables have mounted.
+result_key = f"{bundle.platform}:{bundle.product_id}"
+if st.session_state.get("last_scrolled_product") != result_key:
+    st.session_state["last_scrolled_product"] = result_key
+    st.session_state["scroll_nonce"] += 1
+    nonce = st.session_state["scroll_nonce"]
+    components.html(
+        f"""
+        <script>
+          /* scroll-nonce-{nonce} */
+          (function () {{
+            var attempts = 0;
+            var timer = setInterval(function () {{
+              attempts += 1;
+              try {{
+                var doc = window.parent.document;
+                var el = doc.getElementById("sentify-results");
+                if (el && el.getBoundingClientRect().height > 0) {{
+                  el.scrollIntoView({{ behavior: "smooth", block: "start" }});
+                  var containers = doc.querySelectorAll(
+                    'section[data-testid="stMain"], section.main, [data-testid="stAppViewContainer"]'
+                  );
+                  for (var i = 0; i < containers.length; i++) {{
+                    var c = containers[i];
+                    if (c.scrollHeight > c.clientHeight + 20) {{
+                      var topOffset = el.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop - 12;
+                      c.scrollTo({{ top: Math.max(0, topOffset), behavior: "smooth" }});
+                    }}
+                  }}
+                  clearInterval(timer);
+                }}
+              }} catch (e) {{
+                clearInterval(timer);
+              }}
+              if (attempts >= 20) {{
+                clearInterval(timer);
+              }}
+            }}, 150);
+          }})();
+        </script>
+        """,
+        height=0,
+    )

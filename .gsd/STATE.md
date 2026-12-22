@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Updated `app.py` to hide **Quick Demo Product Links** once a user enters a product link (showing a clean `↩ Clear Link & Show Demo Products` button instead) and smoothly auto-scroll straight to `#sentify-results` whenever fresh results render.
+Hardened result auto-scroll in `app.py`: moved script to the bottom of results (after all charts/tables mount), added retry polling (`150ms × 20`), scrolled Streamlit's actual scroll containers (`section[data-testid="stMain"]`, `[data-testid="stAppViewContainer"]`), and added a unique `scroll_nonce` so re-running the same URL always scrolls cleanly.
 
 ## Completed & Verified (Proof)
 

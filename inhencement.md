@@ -4,7 +4,15 @@ A complete record of what changed in every version of **Sentify** (newest first)
 
 ---
 
-## `v1.0.3` — 2026-12-22 *(Latest)*
+## `v1.0.4` — 2026-12-22 *(Latest)*
+**Theme:** Clean Link-Only Landing UI
+
+### Enhancements
+- **Removed Quick Demo Product Links (`app.py`, `live_api.py`):** Removed all 6 demo product buttons from the landing screen so end users see only the clean URL input, **Analyze Product**, and **Support Us** button (with a `↩ Clear Link` button once a URL is active).
+
+---
+
+## `v1.0.3` — 2026-12-22
 **Theme:** Clean Android Scrolling & Standard Versioning
 
 ### Enhancements

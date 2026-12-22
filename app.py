@@ -10,7 +10,6 @@ import streamlit.components.v1 as components
 from dotenv import load_dotenv
 
 from src.analyzer import analyze_product
-from src.aspects import CATEGORY_LABELS
 from src.cache import SentifyCache
 from src.fetchers.base import FetchError
 from src.fetchers.demo_catalog import IndexedCatalogAdapter
@@ -575,44 +574,17 @@ if analyze_clicked:
     st.session_state["run_analysis"] = bool((url_text or "").strip())
     st.session_state["last_scrolled_product"] = ""
 
-# --- Hide Quick Demo Links once a link is entered ---
-has_entered_link = bool((url_text or "").strip()) or bool(
-    st.session_state["run_analysis"] and st.session_state["product_url"].strip()
-)
-
-if not has_entered_link:
-    chip_hdr_col, support_btn_col = st.columns([4.8, 1.2], vertical_alignment="center")
-    with chip_hdr_col:
-        st.markdown("<div style='font-size:0.84rem;color:#475569;margin:0.35rem 0 0.25rem 0;'><b>Quick Demo Product Links</b> (Fashion • Electronics • Home &amp; Kitchen • Beauty):</div>", unsafe_allow_html=True)
-    with support_btn_col:
-        if st.button("💙 Support Us", key="open_support_btn", width="stretch"):
-            show_support_dialog()
-    demo_items = catalog.list_products()
-    chip_cols = st.columns(3)
-    verdict_emoji = {"GOOD": "🟢", "AVERAGE": "🟡", "WASTE": "🔴"}
-
-    for idx, item in enumerate(demo_items):
-        cat_label = CATEGORY_LABELS.get(item["category"], item["category"].title())
-        badge = verdict_emoji.get(item["expected_verdict"], "⚪")
-        short_title = item["title"] if len(item["title"]) <= 34 else item["title"][:31] + "..."
-        label = f"{badge} {short_title}  •  {item['platform'].title()} ({cat_label})"
-        with chip_cols[idx % 3]:
-            if st.button(label, key=f"demo_{item['product_id']}", width="stretch"):
-                st.session_state["product_url"] = item["sample_url"]
-                st.session_state["run_analysis"] = True
-                st.session_state["last_scrolled_product"] = ""
-                st.rerun()
-else:
-    action_l, action_r = st.columns([4.8, 1.2], vertical_alignment="center")
-    with action_l:
-        if st.button("↩ Clear Link & Show Demo Products", key="reset_to_demos_btn"):
+action_l, action_r = st.columns([4.8, 1.2], vertical_alignment="center")
+with action_l:
+    if bool((url_text or "").strip()) or bool(st.session_state["run_analysis"] and st.session_state["product_url"].strip()):
+        if st.button("↩ Clear Link", key="reset_to_demos_btn"):
             st.session_state["product_url"] = ""
             st.session_state["run_analysis"] = False
             st.session_state["last_scrolled_product"] = ""
             st.rerun()
-    with action_r:
-        if st.button("💙 Support Us", key="open_support_btn", width="stretch"):
-            show_support_dialog()
+with action_r:
+    if st.button("💙 Support Us", key="open_support_btn", width="stretch"):
+        show_support_dialog()
 
 st.divider()
 
@@ -622,9 +594,8 @@ if not st.session_state["run_analysis"] or not target_url:
     st.markdown(
         """
         <div class="insight-box">
-            <b>Ready to analyze!</b> Paste a supported product link above or click any of the 6 sample products
-            across <b>Fashion</b>, <b>Electronics</b>, <b>Home &amp; Kitchen</b>, and <b>Beauty</b> to run the full
-            8-step sentiment &amp; rating pipeline.
+            <b>Ready to analyze!</b> Paste an Amazon or Flipkart product link above and tap
+            <b>Analyze Product</b> to run the full sentiment &amp; rating pipeline.
         </div>
         """,
         unsafe_allow_html=True,

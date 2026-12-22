@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Removed `SwipeRefreshLayout` pull-to-refresh from Android (`MainActivity.kt`, `activity_main.xml`, `build.gradle.kts`) while keeping the `0ms` native skeleton loading screen and `LOAD_NO_CACHE`. Followed `PROJECT_RULES.md` Versioning Protocol to bump all targets cleanly to **`1.0.3`** (`versionCode 6`).
+Removed Quick Demo Product Links from `app.py` and updated `live_api.py` / empty-state copy for a pure link-only consumer UI; bumped web version to **`1.0.4`** in `VERSION`, `inhencement.md`, and `.gsd/ROADMAP.md` (Android `v1.0.3` unchanged).
 
 ## Completed & Verified (Proof)
 

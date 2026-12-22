@@ -261,7 +261,7 @@ class LiveAPIAdapter(ReviewFetcher):
             raise FetchError(
                 f"Live review fetching for {parsed.platform.title()} (ID: {parsed.product_id}) "
                 "is currently unavailable because server configuration (SERPAPI_KEY) is missing. "
-                "Try one of the indexed demo product links below."
+                "Please try again later."
             )
 
         if parsed.platform == "amazon":

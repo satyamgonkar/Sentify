@@ -9,7 +9,7 @@ Sentify is a URL-first single-page **Streamlit** application backed by a modular
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │                 USER (Streamlit Web UI: app.py)              │
-│       Paste Amazon / Flipkart / Meesho Product Link          │
+│       Paste Amazon / Flipkart Product Link                  │
 └──────────────────────────────┬───────────────────────────────┘
                                │
                                ▼
@@ -54,7 +54,7 @@ Sentify is a URL-first single-page **Streamlit** application backed by a modular
 | `src/analyzer.py` | Mismatch detection, driver counts, Trust Score & `GOOD`/`AVERAGE`/`WASTE` verdict | High |
 | `src/gemini_insights.py` | Compact batched Gemini Free API summary + deterministic fallback | High |
 | `src/visuals.py` | 5 Matplotlib/Seaborn/WordCloud chart builders | High |
-| `data/demo_catalog/catalog.json` | 6 multi-domain products (20–25 reviews each) across Amazon/Flipkart/Meesho | High |
+| `data/demo_catalog/catalog.json` | 6 multi-domain products (20–25 reviews each) across Amazon/Flipkart | High |
 | `tests/test_url_parser.py` | 7 URL parsing unit tests | Medium |
 | `tests/test_analyzer.py` | 3 category/aspect/verdict/fallback integration tests | Medium |
 

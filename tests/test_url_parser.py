@@ -37,15 +37,6 @@ def test_flipkart_url_with_pid():
     assert "Novapulse" in (parsed.title_hint or "")
 
 
-def test_meesho_url():
-    parsed = parse_product_url(
-        "https://www.meesho.com/aarohi-womens-embroidered-rayon-anarkali-kurta-set/p/MSH8821K"
-    )
-    assert parsed.is_valid
-    assert parsed.platform == "meesho"
-    assert parsed.product_id == "MSH8821K"
-
-
 def test_unsupported_platform():
     parsed = parse_product_url("https://www.example.com/product/12345")
     assert not parsed.is_valid

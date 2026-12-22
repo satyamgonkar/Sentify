@@ -546,7 +546,7 @@ st.markdown(
     """
     <div class="sentify-hero">
         <h1>Sentify — Product Sentiment &amp; Rating Analyzer</h1>
-        <p>Paste an Amazon, Flipkart, or Meesho product link → Detect platform → Score review sentiment → Spot mismatches &amp; complaints → Get a clear <b>GOOD / AVERAGE / WASTE</b> verdict.</p>
+        <p>Paste an Amazon or Flipkart product link → Detect platform → Score review sentiment → Spot mismatches &amp; complaints → Get a clear <b>GOOD / AVERAGE / WASTE</b> verdict.</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -565,7 +565,7 @@ if "scroll_nonce" not in st.session_state:
 input_col, btn_col = st.columns([5, 1.2], vertical_alignment="bottom")
 with input_col:
     url_text = st.text_input(
-        "Product Link (Amazon / Flipkart / Meesho)",
+        "Product Link (Amazon / Flipkart)",
         value=st.session_state["product_url"],
         placeholder="https://www.flipkart.com/novapulse-pro-tws-wireless-earbuds/p/ITMEARBUDS77?pid=ITMEARBUDS77",
         key="url_widget",

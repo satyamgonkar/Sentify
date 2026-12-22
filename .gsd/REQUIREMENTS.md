@@ -2,7 +2,7 @@
 
 | ID | Requirement | Source | Status |
 |----|-------------|--------|--------|
-| REQ-01 | Parse & validate Amazon, Flipkart, and Meesho URLs into platform, product ID, and title hint without fetching arbitrary URLs | SPEC Goal 1 | Complete |
+| REQ-01 | Parse & validate Amazon and Flipkart URLs into platform, product ID, and title hint without fetching arbitrary URLs | SPEC Goal 1 | Complete |
 | REQ-02 | Pluggable `ReviewFetcher` interface with `IndexedCatalogAdapter` (6 products), `LiveAPIAdapter` stub, and SQLite cache | SPEC Goal 1 & 4 | Complete |
 | REQ-03 | Multi-domain aspect taxonomies covering Fashion, Electronics, Home & Kitchen, Beauty, and General fallback | SPEC Goal 2 | Complete |
 | REQ-04 | VADER sentiment scoring (`Positive` / `Neutral` / `Negative`), rating-vs-text mismatch detection, and Trust Score verdict (`GOOD` / `AVERAGE` / `WASTE`) | SPEC Goal 2 & 3 | Complete |

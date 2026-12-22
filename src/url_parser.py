@@ -22,10 +22,6 @@ FLIPKART_HOSTS = (
     "dl.flipkart.com",
     "m.flipkart.com",
 )
-MEESHO_HOSTS = (
-    "meesho.com",
-    "www.meesho.com",
-)
 
 AMAZON_ASIN_PATTERNS = (
     re.compile(r"/dp/([A-Z0-9]{10})(?:[/?#]|$)", re.IGNORECASE),
@@ -35,7 +31,6 @@ AMAZON_ASIN_PATTERNS = (
 )
 AMAZON_SHORT_PATTERN = re.compile(r"^/(?:d/)?([A-Za-z0-9_-]{5,14})(?:[/?#]|$)")
 FLIPKART_ITEM_PATTERN = re.compile(r"/p/(itm[a-zA-Z0-9]+)", re.IGNORECASE)
-MEESHO_PRODUCT_PATTERN = re.compile(r"/p/([a-zA-Z0-9]+)", re.IGNORECASE)
 
 
 def _humanize_slug(slug: str) -> str | None:
@@ -57,7 +52,7 @@ def _extract_title_hint(platform: str, path: str) -> str | None:
         for idx, part in enumerate(parts):
             if part.lower() in {"dp", "gp", "product"} and idx > 0:
                 return _humanize_slug(parts[idx - 1])
-    elif platform in {"flipkart", "meesho"}:
+    elif platform == "flipkart":
         if "p" in parts:
             idx = parts.index("p")
             if idx > 0:
@@ -76,7 +71,7 @@ def parse_product_url(raw_url: str) -> ParsedProductURL:
             raw_url=text,
             is_valid=False,
             platform="invalid",
-            error="Please paste a product link from Amazon, Flipkart, or Meesho.",
+            error="Please paste a product link from Amazon or Flipkart.",
         )
 
     # Allow users who paste URLs without the scheme, e.g. amazon.in/dp/B0...
@@ -149,28 +144,9 @@ def parse_product_url(raw_url: str) -> ParsedProductURL:
             title_hint=_extract_title_hint("flipkart", path),
         )
 
-    # --- Meesho ---
-    if host in MEESHO_HOSTS:
-        match = MEESHO_PRODUCT_PATTERN.search(path)
-        if not match:
-            return ParsedProductURL(
-                raw_url=text,
-                is_valid=False,
-                platform="meesho",
-                error="Meesho link detected, but no product ID (/p/<id>) was found.",
-            )
-
-        return ParsedProductURL(
-            raw_url=normalized,
-            is_valid=True,
-            platform="meesho",
-            product_id=match.group(1).upper(),
-            title_hint=_extract_title_hint("meesho", path),
-        )
-
     return ParsedProductURL(
         raw_url=text,
         is_valid=False,
         platform="unsupported",
-        error=f"Unsupported platform '{host}'. Currently supported: Amazon, Flipkart, and Meesho.",
+        error=f"Unsupported platform '{host}'. Currently supported: Amazon and Flipkart.",
     )

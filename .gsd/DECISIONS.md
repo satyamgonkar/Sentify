@@ -10,7 +10,7 @@
 ## [DEC-002] Compliant Pluggable ReviewFetcher (No Unauthorized Scraping)
 **Date**: 2026-12-21
 **Status**: Accepted
-- **Context**: Amazon, Flipkart, and Meesho lack free public review-text APIs; scraping violates their ToS.
+- **Context**: Amazon and Flipkart lack free public review-text APIs; scraping violates their ToS.
 - **Decision**: Use abstract `ReviewFetcher` with `IndexedCatalogAdapter` (default), SQLite cache, and `LiveAPIAdapter` extension slot. Reject arbitrary URL fetching to avoid SSRF.
 - **Consequences**: Zero ToS risk, 100% deterministic academic demos, honest UI messaging on unknown live URLs.
 
@@ -38,8 +38,8 @@
 ## [DEC-006] Wire SerpApi Free Tier for Live Amazon & Flipkart Fetching
 **Date**: 2026-12-21
 **Status**: Accepted
-- **Context**: User wants a real end-user URL-only flow with ~100+ free live lookups/month; Amazon/Flipkart/Meesho have no free public review-text APIs.
-- **Decision**: Implement SerpApi (`engine=amazon_product` and `engine=flipkart_product`) inside `src/fetchers/live_api.py` (250 free searches/month, no card), backed by SQLite cache so repeat checks cost 0 quota. Meesho stays explicitly unsupported for live fetch (demo catalog fallback).
+- **Context**: User wants a real end-user URL-only flow with ~100+ free live lookups/month; Amazon and Flipkart have no free public review-text APIs.
+- **Decision**: Implement SerpApi (`engine=amazon_product` and `engine=flipkart_product`) inside `src/fetchers/live_api.py` (250 free searches/month, no card), backed by SQLite cache so repeat checks cost 0 quota.
 - **Consequences**: Live Amazon & Flipkart URLs work once `SERPAPI_KEY` is added in `.env` or the Streamlit sidebar; unauthorized scraping remains strictly excluded.
 
 ## [DEC-007] Android WebView APK Built via GitHub Actions

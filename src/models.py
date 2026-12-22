@@ -12,7 +12,7 @@ class ParsedProductURL:
 
     raw_url: str
     is_valid: bool
-    platform: str  # "amazon" | "flipkart" | "meesho" | "unsupported" | "invalid"
+    platform: str  # "amazon" | "flipkart" | "unsupported" | "invalid"
     product_id: str | None = None
     title_hint: str | None = None
     error: str | None = None

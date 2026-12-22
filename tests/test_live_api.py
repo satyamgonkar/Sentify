@@ -27,10 +27,10 @@ def test_missing_key_raises_helpful_error():
         adapter.fetch(parsed)
 
 
-def test_meesho_reports_unsupported():
+def test_unsupported_platform_rejected():
     adapter = LiveAPIAdapter(api_key="test_key")
-    parsed = parse_product_url("https://www.meesho.com/some-kurta/p/XYZ999")
-    with pytest.raises(FetchError, match="Meesho"):
+    parsed = parse_product_url("https://www.example.com/some-product/p/XYZ999")
+    with pytest.raises(FetchError, match="Unsupported"):
         adapter.fetch(parsed)
 
 

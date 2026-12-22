@@ -78,14 +78,14 @@
       ]
     },
     {
-      "platform": "meesho",
-      "product_id": "MSH8821K",
+      "platform": "flipkart",
+      "product_id": "ITM8821KURTA",
       "title": "Aarohi Women's Embroidered Rayon Anarkali Kurta Set",
       "category": "fashion",
       "price_display": "₹549",
       "listed_rating": 3.4,
       "expected_verdict": "WASTE",
-      "sample_url": "https://www.meesho.com/aarohi-womens-embroidered-rayon-anarkali-kurta-set/p/MSH8821K",
+      "sample_url": "https://www.flipkart.com/aarohi-womens-embroidered-rayon-anarkali-kurta-set/p/ITM8821KURTA?pid=ITM8821KURTA",
       "note": "Indexed fashion demo dataset (WASTE verdict example).",
       "reviews": [
         {"review_id": "msh-kr-01", "rating": 1, "title": "Completely different colour", "date": "2026-10-02", "text": "Ordered bright mustard yellow, received dull faded brown. Colour mismatch is shocking and fabric feels super cheap."},
@@ -180,14 +180,14 @@
       ]
     },
     {
-      "platform": "meesho",
-      "product_id": "MSHSERUM30",
+      "platform": "amazon",
+      "product_id": "B0SERUM30M",
       "title": "GlowMist 10% Vitamin C Brightening Face Serum (30ml)",
       "category": "beauty",
       "price_display": "₹299",
       "listed_rating": 3.5,
       "expected_verdict": "WASTE",
-      "sample_url": "https://www.meesho.com/glowmist-vitamin-c-face-serum-30ml/p/MSHSERUM30",
+      "sample_url": "https://www.amazon.in/GlowMist-Vitamin-C-Face-Serum-30ml/dp/B0SERUM30M",
       "note": "Indexed beauty & personal care demo dataset (WASTE verdict example).",
       "reviews": [
         {"review_id": "msh-sr-01", "rating": 1, "title": "Caused skin breakout", "date": "2026-10-01", "text": "Awful itching, redness, and tiny pimples after two uses! Harsh chemical fragrance irritates sensitive skin."},

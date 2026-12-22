@@ -11,7 +11,7 @@ updated: 2026-12-21T14:25:00+05:30
 
 ## Must-Haves (from SPEC)
 
-- [x] URL-only input flow (Amazon, Flipkart, Meesho) with safe platform/ID parsing
+- [x] URL-only input flow (Amazon, Flipkart) with safe platform/ID parsing
 - [x] Multi-domain support for both Fashion and General E-Commerce
 - [x] Sentiment scoring, mismatch detection, complaint drivers, and `GOOD` / `AVERAGE` / `WASTE` verdict
 - [x] Free Streamlit dashboard with 5 charts and word clouds
@@ -25,7 +25,7 @@ updated: 2026-12-21T14:25:00+05:30
 
 ### Phase 1: Foundation & URL Parser
 **Status:** ✅ Complete
-**Objective:** Scaffold project structure, config files, core dataclasses, and safe Amazon/Flipkart/Meesho URL parser.
+**Objective:** Scaffold project structure, config files, core dataclasses, and safe Amazon/Flipkart URL parser.
 **Requirements:** REQ-01
 
 **Plans:**
@@ -41,7 +41,7 @@ updated: 2026-12-21T14:25:00+05:30
 
 **Plans:**
 - [x] Plan 2.1: Implement `src/cache.py`, `src/fetchers/base.py`, `src/fetchers/live_api.py`, `src/fetchers/demo_catalog.py`
-- [x] Plan 2.2: Populate `data/demo_catalog/catalog.json` (Fashion, Electronics, Home & Kitchen, Beauty across Amazon, Flipkart, Meesho)
+- [x] Plan 2.2: Populate `data/demo_catalog/catalog.json` (Fashion, Electronics, Home & Kitchen, Beauty across Amazon, Flipkart)
 
 ---
 

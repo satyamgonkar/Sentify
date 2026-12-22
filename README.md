@@ -14,7 +14,7 @@ Shoppers cannot read thousands of reviews before buying a product, and **star ra
 
 ## Key Features
 
-- **Single Product-Link Input** — Paste an Amazon, Flipkart, or Meesho product URL to detect the platform and product ID automatically.
+- **Single Product-Link Input** — Paste an Amazon or Flipkart product URL to detect the platform and product ID automatically.
 - **Sentiment Classification** — Labels every review as **Positive**, **Neutral**, or **Negative** with polarity scoring.
 - **Rating vs. Text Mismatch Detection** — Flags suspicious or contradictory reviews (e.g., a `5★` rating with negative review text, or a `1★` rating praising the product).
 - **Multi-Domain Complaint Drivers** — Automatically detects the product category and tracks domain-specific dissatisfaction themes across both **Fashion** and **General E-Commerce**.

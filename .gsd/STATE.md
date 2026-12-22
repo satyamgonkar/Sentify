@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Hardened result auto-scroll in `app.py`: moved script to the bottom of results (after all charts/tables mount), added retry polling (`150ms × 20`), scrolled Streamlit's actual scroll containers (`section[data-testid="stMain"]`, `[data-testid="stAppViewContainer"]`), and added a unique `scroll_nonce` so re-running the same URL always scrolls cleanly.
+Restricted platform support strictly to **Amazon and Flipkart** across the entire repository (`app.py`, `src/url_parser.py`, `src/models.py`, `src/fetchers/live_api.py`, `data/demo_catalog/catalog.json`, `tests/`, `README.md`, `inhencement.md`, `.env` comment, and `.gsd/`).
 
 ## Completed & Verified (Proof)
 
@@ -47,8 +47,7 @@ Hardened result auto-scroll in `app.py`: moved script to the bottom of results (
 
 ## Blockers
 
-- Waiting on user's `SERPAPI_KEY` to run an actual live Flipkart/Amazon fetch (mocked tests pass).
-- External limit: Meesho is not natively supported by SerpApi.
+- Waiting on user's live browser verification for updated UI behaviors on Render.
 
 ## Concerns
 

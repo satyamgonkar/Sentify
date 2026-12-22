@@ -38,7 +38,7 @@ A complete record of what changed in every version of **Sentify** (newest first)
 **Theme:** Initial Release — URL-Only Analyzer, Live Fetching & Android APK
 
 ### Core Features (`cc9819f`, `4046510`)
-- **URL-Only Analysis Pipeline:** Paste an Amazon, Flipkart, or Meesho product link → detect platform & product ID → fetch reviews → clean text → score sentiment → flag rating-vs-text mismatches → tag complaint drivers → generate **`GOOD` / `AVERAGE` / `WASTE`** verdict with Trust Score (`0–100`).
+- **URL-Only Analysis Pipeline:** Paste an Amazon or Flipkart product link → detect platform & product ID → fetch reviews → clean text → score sentiment → flag rating-vs-text mismatches → tag complaint drivers → generate **`GOOD` / `AVERAGE` / `WASTE`** verdict with Trust Score (`0–100`).
 - **Multi-Domain Support:** Automatic category detection & tailored complaint/praise drivers for **Fashion & Apparel**, **Electronics & Audio**, **Home & Kitchen**, **Beauty & Personal Care**, and **General E-Commerce**.
 - **Interactive Dashboard:** Sentiment share donut chart, `1★–5★` rating distribution bar chart, rating-vs-sentiment mismatch heatmap, top complaint drivers chart, positive/negative word clouds, mismatch explorer, and filterable review table.
 - **Offline Demo Catalog & Caching:** 6 pre-indexed products spanning `GOOD`, `AVERAGE`, and `WASTE` verdicts plus local SQLite caching.

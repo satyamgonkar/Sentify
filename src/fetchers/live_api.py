@@ -1,8 +1,7 @@
 """Live review fetching via SerpApi (Amazon & Flipkart).
 
 Uses SerpApi's free tier (250 searches/month, no credit card) when SERPAPI_KEY
-is configured via environment variable or the Streamlit sidebar.
-Meesho is not natively supported by SerpApi.
+is configured via environment variable or server secrets.
 """
 
 from __future__ import annotations
@@ -257,13 +256,6 @@ class LiveAPIAdapter(ReviewFetcher):
     def fetch(self, parsed: ParsedProductURL) -> ProductBundle:
         if not parsed.is_valid or not parsed.product_id:
             raise FetchError(parsed.error or "Invalid product URL.")
-
-        if parsed.platform == "meesho":
-            raise FetchError(
-                f"Meesho product '{parsed.product_id}' is not supported by SerpApi yet. "
-                "Live fetching currently works for Amazon and Flipkart links. "
-                "Try one of the indexed Meesho demo links below."
-            )
 
         if not self.api_key:
             raise FetchError(

@@ -1,0 +1,50 @@
+# Sentify — Version History & Enhancements
+
+A complete record of what changed in every version of **Sentify** (newest first).
+
+---
+
+## `v1.0.2` — 2026-12-22 *(Latest)*
+**Theme:** Reliable External Links, APK Downloads & Interactive Button Animations
+
+### Enhancements
+- **Native Android External Link Handling (`edbbda2`):** Added Android 11+ `<queries>` intent visibility (`https`/`http`), `DownloadListener`, and `onCreateWindow` support in `MainActivity.kt` (`versionCode 3`) so APK downloads and social buttons (`Instagram`, `GitHub`, `LinkedIn`) always open directly in Chrome or their native apps.
+- **Venom Button Animations (`ef3f3d3`):** Added glossy sheen sweep, dark-navy-to-teal hover/active ink morph, radial tap ripple pulse, and press-scale feedback across all buttons and modal links (with `prefers-reduced-motion` support).
+- **Automatic Update Prompt (`42f1b2d`):** Detects users still opening the legacy `v1.0.0` app and displays a centered **Update Available** popup with a direct APK download button instead of the Welcome popup.
+
+### Fixes
+- **Iframe Sandbox Link Compatibility (`77b955c`, `75615d1`, `2bf28bd`):** Tested `target="_self"` / `target="_top"` / `target="_blank"` behavior inside sandboxed mobile WebViews and settled on real HTML `<a target="_blank" rel="noopener noreferrer">` links pointing to direct `v1.0.1` release assets.
+- **Cleaner Update Modal (`75615d1`):** Removed the extra copy-link box for a simpler, mobile-friendly layout.
+
+---
+
+## `v1.0.1` — 2026-12-22
+**Theme:** End-User UI Polish & Clean Container Deployment (No Hosting Badge)
+
+### Enhancements
+- **Containerized Deployment (`414bd5a`, `be991eb`):** Added `Dockerfile` (non-root `uid 1000`, dynamic port, `/_stcore/health` check), `.dockerignore`, and `render.yaml` (`region: singapore`) to run Sentify independently without the bottom-right *"Hosted with Streamlit"* badge.
+- **Android App Switched to New Server (`f8fed1c`, `f195e9a`):** Updated `MainActivity.kt` (`versionCode 2`, `v1.0.1`) to load `https://sentify-1qxm.onrender.com/`.
+- **Clean Consumer UI (`b39cd61`):** Removed the API-key sidebar so end users only see the single product-link input; all configuration now lives strictly server-side.
+- **Welcome & Support Popup (`20f1c84`, `c36d86b`, `c671ed6`):**
+  - Added a once-per-session popup with **Instagram**, **GitHub**, and **LinkedIn** links plus a **`💙 Support Us`** button to reopen it anytime.
+  - Centered vertically & horizontally with wider mobile edge padding.
+  - Rewrote copy to warmly greet arriving users (*"Welcome to Sentify"* / *"Hey, welcome aboard! 👋"* / *"Get Started →"*).
+- **Focused Documentation & Clean Chrome (`b77145a`, `b2578f4`):** Rewrote `README.md` to focus strictly on Sentify, removed hosting mentions from release notes, and hid default header/menu/footer chrome via CSS.
+
+---
+
+## `v1.0.0` — 2026-12-21
+**Theme:** Initial Release — URL-Only Analyzer, Live Fetching & Android APK
+
+### Core Features (`cc9819f`, `4046510`)
+- **URL-Only Analysis Pipeline:** Paste an Amazon, Flipkart, or Meesho product link → detect platform & product ID → fetch reviews → clean text → score sentiment → flag rating-vs-text mismatches → tag complaint drivers → generate **`GOOD` / `AVERAGE` / `WASTE`** verdict with Trust Score (`0–100`).
+- **Multi-Domain Support:** Automatic category detection & tailored complaint/praise drivers for **Fashion & Apparel**, **Electronics & Audio**, **Home & Kitchen**, **Beauty & Personal Care**, and **General E-Commerce**.
+- **Interactive Dashboard:** Sentiment share donut chart, `1★–5★` rating distribution bar chart, rating-vs-sentiment mismatch heatmap, top complaint drivers chart, positive/negative word clouds, mismatch explorer, and filterable review table.
+- **Offline Demo Catalog & Caching:** 6 pre-indexed products spanning `GOOD`, `AVERAGE`, and `WASTE` verdicts plus local SQLite caching.
+- **Automated Test Suite:** 16 unit & integration tests covering URL parsing, multi-domain aspects, verdicts, live API parsing, and error handling.
+
+### Fixes & Deployment (`e6ef702`, `1a28325`, `1730fd2`, `06319e0`, `171ddce`)
+- **Flipkart Review Parsing Fix (`e6ef702`):** Read real customer review objects from top-level `user_reviews` (avoiding the `int` review count in `product_results.reviews`) and added `iso_date` + category hint support.
+- **Active AI Model Update (`e6ef702`):** Updated default summary model to `gemini-3.1-flash-lite` after `gemini-2.5-flash` returned `404` for new keys.
+- **Mobile & Cloud Readiness (`1a28325`, `1730fd2`):** Added light-mode theme config (`.streamlit/config.toml`), secrets loading, and mobile-responsive CSS.
+- **Android APK Wrapper (`06319e0`, `171ddce`):** Created the Kotlin Android WebView app (`minSdk 26`, `compileSdk 35`) with adaptive launcher icon, offline retry UI, and automated cloud APK builds.

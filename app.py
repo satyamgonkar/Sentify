@@ -201,8 +201,8 @@ force_refresh_reviews = False
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
 
-LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/latest/download/Sentify.apk"
-LATEST_RELEASE_PAGE_URL = "https://github.com/satyamgonkar/Sentify/releases/latest"
+LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/download/v1.0.1/Sentify.apk"
+LATEST_RELEASE_PAGE_URL = "https://github.com/satyamgonkar/Sentify/releases/tag/v1.0.1"
 
 
 def _is_legacy_streamlit_host() -> bool:
@@ -222,10 +222,9 @@ def _is_legacy_streamlit_host() -> bool:
 def show_update_dialog() -> None:
     """Prompt users on the old v1.0.0 APK / legacy host to install the new APK.
 
-    Uses same-window <a target="_self"> links instead of st.link_button (which
-    uses target="_blank" and is silently ignored by Android WebView without
-    onCreateWindow support), so Android's shouldOverrideUrlLoading opens Chrome
-    and downloads the APK directly.
+    Uses <a target="_top"> to break out of Streamlit Cloud's iframe so Android
+    WebView's shouldOverrideUrlLoading intercepts the top-level navigation and
+    hands it straight to Chrome (avoiding ERR_BLOCKED_BY_RESPONSE inside the iframe).
     """
     st.markdown(
         f"""
@@ -238,25 +237,21 @@ def show_update_dialog() -> None:
                 <br><span style="font-size:0.82rem;">(If Android asks, uninstall the old app once before installing the update.)</span>
             </p>
         </div>
-        <a href="{LATEST_APK_DIRECT_URL}" target="_self"
+        <a href="{LATEST_APK_DIRECT_URL}" target="_top"
            style="display:block;width:100%;text-align:center;background:#14A098;color:#FFFFFF;
                   font-weight:700;font-size:0.95rem;padding:0.72rem 1rem;border-radius:10px;
                   text-decoration:none;margin-bottom:0.55rem;box-sizing:border-box;">
             ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.1)
         </a>
-        <a href="{LATEST_RELEASE_PAGE_URL}" target="_self"
+        <a href="{LATEST_RELEASE_PAGE_URL}" target="_top"
            style="display:block;width:100%;text-align:center;background:#F1F5F9;color:#0B2239;
                   border:1px solid #CBD5E1;font-weight:600;font-size:0.9rem;padding:0.65rem 1rem;
-                  border-radius:10px;text-decoration:none;margin-bottom:0.65rem;box-sizing:border-box;">
+                  border-radius:10px;text-decoration:none;margin-bottom:0.55rem;box-sizing:border-box;">
             📦&nbsp;&nbsp;Open Release Page in Browser
         </a>
-        <div style="font-size:0.76rem;color:#64748B;text-align:center;margin-bottom:0.2rem;">
-            Or copy this link into Chrome:
-        </div>
         """,
         unsafe_allow_html=True,
     )
-    st.code(LATEST_RELEASE_PAGE_URL, language=None)
     if st.button("Maybe Later", width="stretch"):
         st.rerun()
 
@@ -279,13 +274,13 @@ def show_support_dialog() -> None:
                 You're about to uncover the real story behind product ratings. Support us &amp; stay connected for updates:
             </p>
         </div>
-        <a href="https://www.instagram.com/it.sattyam/" target="_self" style="{btn_style}">
+        <a href="https://www.instagram.com/it.sattyam/" target="_top" style="{btn_style}">
             📸&nbsp;&nbsp;Instagram — @it.sattyam
         </a>
-        <a href="https://github.com/satyamgonkar" target="_self" style="{btn_style}">
+        <a href="https://github.com/satyamgonkar" target="_top" style="{btn_style}">
             💻&nbsp;&nbsp;GitHub — @satyamgonkar
         </a>
-        <a href="https://www.linkedin.com/in/satyamgonkar/" target="_self" style="{btn_style}">
+        <a href="https://www.linkedin.com/in/satyamgonkar/" target="_top" style="{btn_style}">
             🔗&nbsp;&nbsp;LinkedIn — Satyam Gonkar
         </a>
         <div style="height:0.35rem;"></div>

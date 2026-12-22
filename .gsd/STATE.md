@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Fixed Android WebView link clicks inside both `show_update_dialog()` and `show_support_dialog()` in `app.py`: replaced `st.link_button` (`target="_blank"`, ignored by Android WebView without `onCreateWindow`) with styled same-window `<a target="_self">` buttons plus a 1-tap copyable release URL box in the update modal.
+Fixed `ERR_BLOCKED_BY_RESPONSE` inside Streamlit Cloud's iframe by switching modal links from `target="_self"` to `target="_top"` (forcing top-level navigation so Android WebView opens Chrome), switched APK/release links to direct `v1.0.1` URLs, and removed the copy-link box.
 
 ## Completed & Verified (Proof)
 

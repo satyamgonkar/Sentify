@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Added automatic legacy-host detection (`_is_legacy_streamlit_host()`) in `app.py` so users opening the old `v1.0.0` APK (`*.streamlit.app`) see a centered **`Update Available (v1.0.1)`** popup with direct APK download link instead of the Support Us popup, while `v1.0.1` / Render users continue seeing the normal **`Welcome to Sentify`** popup.
+Fixed Android WebView link clicks inside both `show_update_dialog()` and `show_support_dialog()` in `app.py`: replaced `st.link_button` (`target="_blank"`, ignored by Android WebView without `onCreateWindow`) with styled same-window `<a target="_self">` buttons plus a 1-tap copyable release URL box in the update modal.
 
 ## Completed & Verified (Proof)
 

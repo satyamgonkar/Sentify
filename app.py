@@ -220,9 +220,15 @@ def _is_legacy_streamlit_host() -> bool:
 
 @st.dialog("Update Available (v1.0.1)")
 def show_update_dialog() -> None:
-    """Prompt users on the old v1.0.0 APK / legacy host to install the new APK."""
+    """Prompt users on the old v1.0.0 APK / legacy host to install the new APK.
+
+    Uses same-window <a target="_self"> links instead of st.link_button (which
+    uses target="_blank" and is silently ignored by Android WebView without
+    onCreateWindow support), so Android's shouldOverrideUrlLoading opens Chrome
+    and downloads the APK directly.
+    """
     st.markdown(
-        """
+        f"""
         <div style="text-align:center;margin-bottom:0.85rem;">
             <p style="font-size:1.05rem;color:#0B2239;margin:0 0 0.4rem 0;">
                 <b>New Sentify APK is ready! 🚀</b>
@@ -232,12 +238,25 @@ def show_update_dialog() -> None:
                 <br><span style="font-size:0.82rem;">(If Android asks, uninstall the old app once before installing the update.)</span>
             </p>
         </div>
+        <a href="{LATEST_APK_DIRECT_URL}" target="_self"
+           style="display:block;width:100%;text-align:center;background:#14A098;color:#FFFFFF;
+                  font-weight:700;font-size:0.95rem;padding:0.72rem 1rem;border-radius:10px;
+                  text-decoration:none;margin-bottom:0.55rem;box-sizing:border-box;">
+            ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.1)
+        </a>
+        <a href="{LATEST_RELEASE_PAGE_URL}" target="_self"
+           style="display:block;width:100%;text-align:center;background:#F1F5F9;color:#0B2239;
+                  border:1px solid #CBD5E1;font-weight:600;font-size:0.9rem;padding:0.65rem 1rem;
+                  border-radius:10px;text-decoration:none;margin-bottom:0.65rem;box-sizing:border-box;">
+            📦&nbsp;&nbsp;Open Release Page in Browser
+        </a>
+        <div style="font-size:0.76rem;color:#64748B;text-align:center;margin-bottom:0.2rem;">
+            Or copy this link into Chrome:
+        </div>
         """,
         unsafe_allow_html=True,
     )
-    st.link_button("⬇️  Download Sentify APK (v1.0.1)", LATEST_APK_DIRECT_URL, type="primary", width="stretch")
-    st.link_button("📦  View Release Page", LATEST_RELEASE_PAGE_URL, width="stretch")
-    st.markdown("<div style='height:0.25rem;'></div>", unsafe_allow_html=True)
+    st.code(LATEST_RELEASE_PAGE_URL, language=None)
     if st.button("Maybe Later", width="stretch"):
         st.rerun()
 
@@ -245,8 +264,13 @@ def show_update_dialog() -> None:
 @st.dialog("Welcome to Sentify")
 def show_support_dialog() -> None:
     """Welcome popup greeting arriving users and inviting them to support us."""
+    btn_style = (
+        "display:block;width:100%;text-align:center;background:#F8FAFC;color:#0B2239;"
+        "border:1px solid #CBD5E1;font-weight:600;font-size:0.93rem;padding:0.65rem 1rem;"
+        "border-radius:10px;text-decoration:none;margin-bottom:0.5rem;box-sizing:border-box;"
+    )
     st.markdown(
-        """
+        f"""
         <div style="text-align:center;margin-bottom:0.8rem;">
             <p style="font-size:1.05rem;color:#0B2239;margin:0 0 0.35rem 0;">
                 <b>Hey, welcome aboard! 👋</b>
@@ -255,13 +279,19 @@ def show_support_dialog() -> None:
                 You're about to uncover the real story behind product ratings. Support us &amp; stay connected for updates:
             </p>
         </div>
+        <a href="https://www.instagram.com/it.sattyam/" target="_self" style="{btn_style}">
+            📸&nbsp;&nbsp;Instagram — @it.sattyam
+        </a>
+        <a href="https://github.com/satyamgonkar" target="_self" style="{btn_style}">
+            💻&nbsp;&nbsp;GitHub — @satyamgonkar
+        </a>
+        <a href="https://www.linkedin.com/in/satyamgonkar/" target="_self" style="{btn_style}">
+            🔗&nbsp;&nbsp;LinkedIn — Satyam Gonkar
+        </a>
+        <div style="height:0.35rem;"></div>
         """,
         unsafe_allow_html=True,
     )
-    st.link_button("📸  Instagram — @it.sattyam", "https://www.instagram.com/it.sattyam/", width="stretch")
-    st.link_button("💻  GitHub — @satyamgonkar", "https://github.com/satyamgonkar", width="stretch")
-    st.link_button("🔗  LinkedIn — Satyam Gonkar", "https://www.linkedin.com/in/satyamgonkar/", width="stretch")
-    st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
     if st.button("Get Started →", type="primary", width="stretch"):
         st.rerun()
 

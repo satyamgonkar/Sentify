@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-22T10:18:30+05:30
+updated: 2026-12-22T10:23:45+05:30
 ---
 
 # Project State
@@ -8,14 +8,14 @@ updated: 2026-12-22T10:18:30+05:30
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
 **Phase:** 6 - Android APK Distribution
-**Status:** complete (Web app live + APK GREEN + clean sidebar-free end-user UI pushed!)
+**Status:** complete (Live web + APK GREEN + sidebar-free + Support Us welcome popup!)
 **Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
 **APK Releases URL:** https://github.com/satyamgonkar/Sentify/releases/latest
 **Plan:** Phase 6 complete; only optional Plan 5.3 (Kaggle CSV / presentation slide polish) remains
 
 ## Last Action
 
-Removed the entire API-key sidebar from `app.py` (collapsed + hidden via CSS), switched to server-side config only (`.env` / `st.secrets`), cleaned user-facing badges/messages across `app.py`, `src/fetchers/live_api.py`, and `src/gemini_insights.py`, and verified with `pytest` (16/16) + `AppTest` (`NO_SIDEBAR_OK text_inputs= 1`).
+Added a once-per-session `@st.dialog("Support Us")` welcome popup in `app.py` with Instagram, GitHub, and LinkedIn link buttons plus a `"💙 Support Us"` button to reopen it anytime. Verified via `AppTest` (`SUPPORT_DIALOG_OK text_inputs= 1 buttons= 9`).
 
 ## Completed & Verified (Proof)
 

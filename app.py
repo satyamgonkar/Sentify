@@ -158,6 +158,35 @@ force_refresh_reviews = False
 
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
+
+@st.dialog("Support Us")
+def show_support_dialog() -> None:
+    """Welcome popup inviting users to follow and support the creator."""
+    st.markdown(
+        """
+        <div style="text-align:center;margin-bottom:0.8rem;">
+            <p style="font-size:1rem;color:#0B2239;margin:0 0 0.35rem 0;">
+                <b>Thank you for using Sentify!</b>
+            </p>
+            <p style="font-size:0.9rem;color:#64748B;margin:0;">
+                If you find Sentify helpful, please support us by following &amp; connecting below:
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.link_button("📸  Instagram — @it.sattyam", "https://www.instagram.com/it.sattyam/", width="stretch")
+    st.link_button("💻  GitHub — @satyamgonkar", "https://github.com/satyamgonkar", width="stretch")
+    st.link_button("🔗  LinkedIn — Satyam Gonkar", "https://www.linkedin.com/in/satyamgonkar/", width="stretch")
+    st.markdown("<div style='height:0.35rem;'></div>", unsafe_allow_html=True)
+    if st.button("Continue to Sentify", type="primary", width="stretch"):
+        st.rerun()
+
+
+if "support_popup_shown" not in st.session_state:
+    st.session_state["support_popup_shown"] = True
+    show_support_dialog()
+
 # --- Hero Header ---
 st.markdown(
     """
@@ -191,7 +220,12 @@ if analyze_clicked:
     st.session_state["run_analysis"] = True
 
 # --- One-click Demo Product Chips (Fashion + General E-Commerce) ---
-st.markdown("<div style='font-size:0.84rem;color:#475569;margin:0.35rem 0 0.25rem 0;'><b>Quick Demo Product Links</b> (Fashion • Electronics • Home &amp; Kitchen • Beauty):</div>", unsafe_allow_html=True)
+chip_hdr_col, support_btn_col = st.columns([4.8, 1.2], vertical_alignment="center")
+with chip_hdr_col:
+    st.markdown("<div style='font-size:0.84rem;color:#475569;margin:0.35rem 0 0.25rem 0;'><b>Quick Demo Product Links</b> (Fashion • Electronics • Home &amp; Kitchen • Beauty):</div>", unsafe_allow_html=True)
+with support_btn_col:
+    if st.button("💙 Support Us", key="open_support_btn", width="stretch"):
+        show_support_dialog()
 demo_items = catalog.list_products()
 chip_cols = st.columns(3)
 verdict_emoji = {"GOOD": "🟢", "AVERAGE": "🟡", "WASTE": "🔴"}

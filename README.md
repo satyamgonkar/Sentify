@@ -1,56 +1,133 @@
 # Sentify — E-Commerce Product Sentiment & Rating Analyzer
 
-**Live App:** [sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app](https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/)
+> Turn thousands of misleading star ratings and product reviews into one clear **`GOOD` / `AVERAGE` / `WASTE`** verdict.
 
-A URL-first **Streamlit** minor project (BGI Mandideep) that analyzes e-commerce product reviews across **Fashion & Apparel**, **Electronics**, **Home & Kitchen**, and **Beauty / General E-Commerce**.
+**Try Sentify:**
+- **Web App:** [Open Sentify](https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/)
+- **Android App:** [Download `Sentify.apk`](https://github.com/satyamgonkar/Sentify/releases/latest)
 
-## Pipeline
-`Paste Product Link → Detect Platform → Fetch Reviews → Clean & Score (VADER) → Flag Mismatches → Tag Complaint Drivers → Visualize → Verdict (GOOD / AVERAGE / WASTE)`
+---
 
-## Setup (Windows PowerShell)
-```powershell
-python -m venv .venv
-.\.venv\Scripts\pip.exe install -r requirements.txt
-copy .env.example .env
+## Why Sentify?
+
+Shoppers cannot read thousands of reviews before buying a product, and **star ratings alone can mislead** — a `4.2★` product may still hide serious complaints about size, fabric quality, battery drain, leakage, or late delivery.
+
+**Sentify** analyzes both **review text** and **star ratings** together to expose hidden issues, highlight what buyers actually praise or complain about, and produce a simple, explainable recommendation.
+
+---
+
+## Key Features
+
+- **Single Product-Link Input** — Paste an Amazon, Flipkart, or Meesho product URL to detect the platform and product ID automatically.
+- **Sentiment Classification** — Labels every review as **Positive**, **Neutral**, or **Negative** with polarity scoring.
+- **Rating vs. Text Mismatch Detection** — Flags suspicious or contradictory reviews (e.g., a `5★` rating with negative review text, or a `1★` rating praising the product).
+- **Multi-Domain Complaint Drivers** — Automatically detects the product category and tracks domain-specific dissatisfaction themes across both **Fashion** and **General E-Commerce**.
+- **Explainable Verdict & Trust Score** — Combines text sentiment (`60%`) and star rating (`40%`) into a `0–100` Trust Score and assigns a clear **`GOOD`**, **`AVERAGE`**, or **`WASTE`** verdict with plain-English reasoning.
+- **Visual Analytics Dashboard** — Sentiment share donut chart, `1★–5★` rating distribution bar chart, rating-vs-sentiment mismatch heatmap, complaint drivers breakdown, and positive/negative word clouds.
+- **Web & Android Ready** — Accessible on desktop/mobile browsers and installable on Android via `Sentify.apk`.
+- **Smart Local Caching** — Stores analyzed results locally for fast repeat lookups.
+
+---
+
+## How Sentify Works
+
+```text
+Paste Product Link
+   → 1. Validate URL & detect platform / product ID
+   → 2. Load product review data
+   → 3. Clean & preprocess review text
+   → 4. Score sentiment & classify (Positive / Neutral / Negative)
+   → 5. Compare text sentiment against star ratings (mismatch check)
+   → 6. Tag complaint & praise drivers by category
+   → 7. Visualize distributions, heatmap, drivers & word clouds
+   → 8. Compute Trust Score & Verdict (GOOD / AVERAGE / WASTE)
 ```
 
-Add your optional free **Gemini API key** (from [Google AI Studio](https://aistudio.google.com/app/apikey)) into `.env` (or paste it in the Streamlit sidebar) to enable AI-generated verdict explanations, strengths/concerns, buying advice, and mismatch interpretation. Without a key, Sentify automatically uses a fast rule-based fallback.
+---
 
-## Run
+## Supported Categories
+
+| Category | Key Drivers Tracked |
+|---|---|
+| **Fashion & Apparel** | Size / Fit, Quality & Fabric, Colour Mismatch, Stitching & Durability, Delivery & Packaging |
+| **Electronics & Audio** | Battery & Charging, Performance & Bugs, Sound / Display, Build Quality, Delivery & Packaging, Value for Money |
+| **Home & Kitchen** | Build & Material, Leakage & Insulation, Durability & Ease of Use, Size / Capacity, Delivery & Packaging |
+| **Beauty & Personal Care** | Effectiveness / Results, Skin Reaction & Safety, Texture & Fragrance, Packaging & Authenticity, Delivery & Transit |
+| **General E-Commerce** | Quality & Build, Performance & Usability, Accuracy vs Description, Delivery & Packaging, Price & Value, Customer Support |
+
+---
+
+## Verdict System
+
+| Verdict | Criteria | Meaning |
+|---|---|---|
+| **GOOD** | Trust Score ≥ 65 and Negative share < 25% | Positive sentiment aligns strongly with ratings. |
+| **AVERAGE** | Trust Score 45–64 (or higher score with notable negative share) | Decent stars, but recurring complaints worth reviewing. |
+| **WASTE** | Trust Score < 45 or Negative share ≥ 45% | High buyer dissatisfaction; risky purchase. |
+
+---
+
+## Project Structure
+
+```text
+Sentify/
+├── app.py                   # Web dashboard UI & analysis workflow
+├── src/
+│   ├── models.py            # Core data models
+│   ├── url_parser.py        # Platform detection & product ID extraction
+│   ├── cache.py             # Local SQLite caching layer
+│   ├── fetchers/            # Pluggable review data adapters & sample catalog
+│   ├── aspects.py           # Multi-domain complaint & praise taxonomies
+│   ├── nlp.py               # Text preprocessing & sentiment scoring
+│   ├── analyzer.py          # Mismatch detection, drivers & verdict engine
+│   ├── gemini_insights.py   # Executive summary & recommendation builder
+│   └── visuals.py           # Charts, heatmap & word cloud generators
+├── data/demo_catalog/       # Sample multi-domain product catalog
+├── android/                 # Android mobile app wrapper
+└── tests/                   # Automated unit & integration tests
+```
+
+---
+
+## Run Locally
+
+```bash
+git clone https://github.com/satyamgonkar/Sentify.git
+cd Sentify
+python -m venv .venv
+```
+
+**Windows (PowerShell):**
 ```powershell
+.\.venv\Scripts\pip.exe install -r requirements.txt
 .\.venv\Scripts\streamlit.exe run app.py
 ```
 
-## Run Tests
+**Run Tests:**
 ```powershell
 .\.venv\Scripts\pytest.exe -v
 ```
 
-## Important Reality Check
-Amazon, Flipkart, and Meesho do **not** provide free public review-text APIs, and unauthorized scraping violates their terms. The **Gemini Free API** also cannot scrape blocked product pages directly. Therefore:
-- Quantitative charts and verdicts are computed strictly from the **indexed local catalog** (`data/demo_catalog/catalog.json`) keyed by real-format product URLs (zero fabricated numbers).
-- **`src/fetchers/live_api.py`** provides a clean adapter slot to plug in an approved/licensed review API later without changing the UI or NLP pipeline.
-- **SQLite caching** (`data/sentify_cache.db`) keeps repeat analyses fast and preserves Gemini free-tier quota.
+---
 
-## Deploy Free & Install on Android (Streamlit Community Cloud)
-1. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
-2. Click **Create app** → select repository `satyamgonkar/Sentify`, branch `main`, main file `app.py`.
-3. Open **Advanced settings → Secrets** and add:
-   ```toml
-   SERPAPI_KEY = "your_serpapi_key"
-   GEMINI_API_KEY = "your_gemini_key"
-   GEMINI_MODEL = "gemini-3.1-flash-lite"
-   ```
-4. Click **Deploy**.
-5. Open your live `.streamlit.app` link in **Chrome on Android → ⋮ → Add to Home screen** to install it like an app!
+## Limitations & Future Scope
 
-## Downloadable Android APK (`Sentify.apk`)
-Every push to `android/` or `.github/workflows/build-apk.yml` automatically builds an installable **`Sentify.apk`** via GitHub Actions and publishes it to **GitHub Releases**:
-- Download page: `https://github.com/satyamgonkar/Sentify/releases/latest`
-- No API keys are stored inside the APK (it securely wraps the live Streamlit Cloud app).
-- Users tap `Sentify.apk`, allow **Install unknown apps** if prompted, and launch **Sentify**.
+**Current Limitations**
+- Sarcasm, slang, and mixed-language (e.g., Hinglish) reviews can reduce sentiment accuracy.
+- Keyword-based aspect tagging may miss subtle phrasing compared to context-aware language models.
+- Automated review access depends on each platform's availability and terms.
 
-## Known Limitations
-- Keyword-based aspect tagging may miss subtle phrasing compared to fine-tuned transformers.
-- VADER is strongest on English reviews; sarcasm and Hinglish/non-English reviews can be misclassified.
-- Live URL review fetching requires an approved commercial or seller API.
+**Future Scope**
+- Multilingual review analysis
+- Complaint trend prediction over time
+- Automated periodic product feedback reports
+- Interactive feedback assistant
+
+---
+
+## Team — Minor Project (BGI Mandideep)
+
+- **Satyam Gonkar**
+- **Pratham Thakur**
+- **Priya Lowanshi**
+- **Rajnandani Rajput**

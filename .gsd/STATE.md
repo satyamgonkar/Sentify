@@ -15,7 +15,7 @@ updated: 2026-12-22T10:27:00+05:30
 
 ## Last Action
 
-Rewrote the opening popup copy in `app.py` from goodbye-style text to welcoming arrival copy (*"Welcome to Sentify"* / *"Hey, welcome aboard! 👋"* / *"Get Started →"*).
+Removed hosting URLs from `README.md` (`Try Sentify` links), cleaned hosting mention from `.github/workflows/build-apk.yml` release notes, and hid in-app Streamlit header/menu/footer/viewer-badge chrome via CSS in `app.py`.
 
 ## Completed & Verified (Proof)
 

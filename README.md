@@ -2,10 +2,6 @@
 
 > Turn thousands of misleading star ratings and product reviews into one clear **`GOOD` / `AVERAGE` / `WASTE`** verdict.
 
-**Try Sentify:**
-- **Web App:** [Open Sentify](https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/)
-- **Android App:** [Download `Sentify.apk`](https://github.com/satyamgonkar/Sentify/releases/latest)
-
 ---
 
 ## Why Sentify?

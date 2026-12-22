@@ -39,6 +39,13 @@ CUSTOM_CSS = """
     [data-testid="stSidebar"], [data-testid="collapsedControl"], [data-testid="stSidebarCollapsedControl"] {
         display: none !important;
     }
+    #MainMenu, footer, header[data-testid="stHeader"],
+    [data-testid="stToolbar"], [data-testid="stDecoration"],
+    [data-testid="manage-app-button"],
+    [class*="viewerBadge_container"], [class*="viewerBadge_link"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
     .sentify-hero {
         background: linear-gradient(125deg, #0B2239 0%, #123B5D 65%, #14A098 100%);
         color: white;

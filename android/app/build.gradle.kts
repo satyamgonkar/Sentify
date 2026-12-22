@@ -11,7 +11,7 @@ android {
         applicationId = "com.sentify.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
+        versionCode = 4
         versionName = "1.0.2"
     }
 
@@ -34,4 +34,5 @@ android {
 dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 }

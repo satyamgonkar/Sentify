@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Restricted platform support strictly to **Amazon and Flipkart** across the entire repository (`app.py`, `src/url_parser.py`, `src/models.py`, `src/fetchers/live_api.py`, `data/demo_catalog/catalog.json`, `tests/`, `README.md`, `inhencement.md`, `.env` comment, and `.gsd/`).
+Hardened Android `v1.0.2` (`versionCode 4`) with `WebSettings.LOAD_NO_CACHE`, `clearCache(true)` on cold start, and pull-down `SwipeRefreshLayout` (`MainActivity.kt` + `activity_main.xml` + `build.gradle.kts`), added `window.parent.scrollTo` fallback in `app.py`, cleaned unused `nltk` from `requirements.txt` and dead variables in `app.py`, and triggered fresh `v1.0.2` APK + Render build.
 
 ## Completed & Verified (Proof)
 

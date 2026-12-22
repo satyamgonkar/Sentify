@@ -18,9 +18,11 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
     private lateinit var errorView: LinearLayout
@@ -49,14 +51,24 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        swipeRefresh = findViewById(R.id.swipeRefresh)
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
         errorView = findViewById(R.id.errorView)
         val retryButton: Button = findViewById(R.id.retryButton)
 
+        swipeRefresh.setColorSchemeResources(R.color.sentify_teal, R.color.sentify_navy)
+        // Only trigger pull-to-refresh when scrolled to the very top of the page.
+        swipeRefresh.setOnChildScrollUpCallback { _, _ -> webView.scrollY > 0 }
+        swipeRefresh.setOnRefreshListener {
+            webView.clearCache(true)
+            webView.reload()
+        }
+
         retryButton.setOnClickListener {
             errorView.visibility = View.GONE
             webView.visibility = View.VISIBLE
+            webView.clearCache(true)
             webView.loadUrl(appUrl)
         }
 
@@ -66,7 +78,8 @@ class MainActivity : AppCompatActivity() {
             databaseEnabled = true
             useWideViewPort = true
             loadWithOverviewMode = true
-            cacheMode = WebSettings.LOAD_DEFAULT
+            // Always fetch fresh HTML/CSS/JS from server so updates appear right away.
+            cacheMode = WebSettings.LOAD_NO_CACHE
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             setSupportZoom(false)
             builtInZoomControls = false
@@ -86,6 +99,9 @@ class MainActivity : AppCompatActivity() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
                 progressBar.visibility = if (newProgress in 1..99) View.VISIBLE else View.GONE
+                if (newProgress >= 100) {
+                    swipeRefresh.isRefreshing = false
+                }
             }
 
             // Intercept target="_blank" and window.open() links and launch them externally.
@@ -137,6 +153,10 @@ class MainActivity : AppCompatActivity() {
                 webView.visibility = View.VISIBLE
             }
 
+            override fun onPageFinished(view: WebView?, url: String?) {
+                swipeRefresh.isRefreshing = false
+            }
+
             override fun shouldOverrideUrlLoading(
                 view: WebView?,
                 request: WebResourceRequest?
@@ -155,6 +175,7 @@ class MainActivity : AppCompatActivity() {
                 error: WebResourceError?
             ) {
                 if (request?.isForMainFrame == true) {
+                    swipeRefresh.isRefreshing = false
                     webView.visibility = View.GONE
                     errorView.visibility = View.VISIBLE
                     progressBar.visibility = View.GONE
@@ -173,6 +194,7 @@ class MainActivity : AppCompatActivity() {
         })
 
         if (savedInstanceState == null) {
+            webView.clearCache(true)
             webView.loadUrl(appUrl)
         } else {
             webView.restoreState(savedInstanceState)

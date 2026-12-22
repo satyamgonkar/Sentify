@@ -8,7 +8,7 @@ A complete record of what changed in every version of **Sentify** (newest first)
 **Theme:** Reliable External Links, APK Downloads & Interactive Button Animations
 
 ### Enhancements
-- **Native Android External Link Handling (`edbbda2`):** Added Android 11+ `<queries>` intent visibility (`https`/`http`), `DownloadListener`, and `onCreateWindow` support in `MainActivity.kt` (`versionCode 3`) so APK downloads and social buttons (`Instagram`, `GitHub`, `LinkedIn`) always open directly in Chrome or their native apps.
+- **Native Android External Link & Fresh Cache Handling (`edbbda2`):** Added Android 11+ `<queries>` intent visibility (`https`/`http`), `DownloadListener`, `onCreateWindow`, `LOAD_NO_CACHE` + `clearCache(true)`, and pull-down `SwipeRefreshLayout` in `MainActivity.kt` so APK downloads, social buttons, and latest server updates load immediately.
 - **Venom Button Animations (`ef3f3d3`):** Added glossy sheen sweep, dark-navy-to-teal hover/active ink morph, radial tap ripple pulse, and press-scale feedback across all buttons and modal links (with `prefers-reduced-motion` support).
 - **Automatic Update Prompt (`42f1b2d`):** Detects users still opening the legacy `v1.0.0` app and displays a centered **Update Available** popup with a direct APK download button instead of the Welcome popup.
 - **Focused Results UX:** Hides **Quick Demo Product Links** as soon as a product link is entered (with a `↩ Clear Link & Show Demo Products` reset button) and smoothly auto-scrolls directly to the results section once analysis completes.

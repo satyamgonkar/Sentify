@@ -330,14 +330,11 @@ def _get_config(key: str, default: str = "") -> str:
 active_serpapi_key = _get_config("SERPAPI_KEY", "")
 active_gemini_key = _get_config("GEMINI_API_KEY", "")
 selected_model = _get_config("GEMINI_MODEL", DEFAULT_GEMINI_MODEL) or DEFAULT_GEMINI_MODEL
-force_refresh_ai = False
-force_refresh_reviews = False
 
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
 
 LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/download/v1.0.1/Sentify.apk"
-LATEST_RELEASE_PAGE_URL = "https://github.com/satyamgonkar/Sentify/releases/tag/v1.0.1"
 
 
 def _is_legacy_streamlit_host() -> bool:
@@ -567,7 +564,7 @@ with input_col:
     url_text = st.text_input(
         "Product Link (Amazon / Flipkart)",
         value=st.session_state["product_url"],
-        placeholder="https://www.flipkart.com/novapulse-pro-tws-wireless-earbuds/p/ITMEARBUDS77?pid=ITMEARBUDS77",
+        placeholder="ENTER THE LINK ",
         key="url_widget",
     )
 with btn_col:
@@ -642,7 +639,7 @@ if not parsed.is_valid:
     st.stop()
 
 # Step 3: Fetch reviews (Cache -> Indexed Catalog -> SerpApi Live API)
-bundle = None if force_refresh_reviews else cache.get_bundle(parsed.platform, parsed.product_id or "")
+bundle = cache.get_bundle(parsed.platform, parsed.product_id or "")
 if bundle is None:
     try:
         if catalog.has_product(parsed):
@@ -665,7 +662,7 @@ with st.spinner("Cleaning reviews, scoring sentiment, and building diagnostics..
         cache=cache,
         api_key=active_gemini_key,
         model_name=selected_model,
-        force_refresh=force_refresh_ai,
+        force_refresh=False,
     )
 
 # --- Product Header ---
@@ -867,6 +864,8 @@ if st.session_state.get("last_scrolled_product") != result_key:
                 var el = doc.getElementById("sentify-results");
                 if (el && el.getBoundingClientRect().height > 0) {{
                   el.scrollIntoView({{ behavior: "smooth", block: "start" }});
+                  var winTop = el.getBoundingClientRect().top + (window.parent.scrollY || 0) - 12;
+                  window.parent.scrollTo({{ top: Math.max(0, winTop), behavior: "smooth" }});
                   var containers = doc.querySelectorAll(
                     'section[data-testid="stMain"], section.main, [data-testid="stAppViewContainer"]'
                   );

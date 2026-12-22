@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-22T10:23:45+05:30
+updated: 2026-12-22T10:27:00+05:30
 ---
 
 # Project State
@@ -8,14 +8,14 @@ updated: 2026-12-22T10:23:45+05:30
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
 **Phase:** 6 - Android APK Distribution
-**Status:** complete (Live web + APK GREEN + sidebar-free + Support Us welcome popup!)
+**Status:** complete (Live web + APK GREEN + centered mobile-spaced Support Us popup!)
 **Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
 **APK Releases URL:** https://github.com/satyamgonkar/Sentify/releases/latest
 **Plan:** Phase 6 complete; only optional Plan 5.3 (Kaggle CSV / presentation slide polish) remains
 
 ## Last Action
 
-Added a once-per-session `@st.dialog("Support Us")` welcome popup in `app.py` with Instagram, GitHub, and LinkedIn link buttons plus a `"💙 Support Us"` button to reopen it anytime. Verified via `AppTest` (`SUPPORT_DIALOG_OK text_inputs= 1 buttons= 9`).
+Updated modal CSS in `app.py` to vertically & horizontally center the `@st.dialog("Support Us")` popup with generous mobile edge padding (`calc(100vw - 3rem)` on mobile, `1.5rem` outer margin, rounded floating card) plus balanced `.block-container` mobile padding.
 
 ## Completed & Verified (Proof)
 

@@ -110,7 +110,42 @@ CUSTOM_CSS = """
         font-weight: 800;
         margin: 1.1rem 0 0.5rem 0;
     }
+    /* Center the Support Us modal vertically & horizontally with clean edge spacing */
+    div[data-testid="stDialog"] > div[role="dialog"],
+    div[data-baseweb="modal"] > div > div[role="dialog"] {
+        margin: auto !important;
+        width: min(440px, calc(100vw - 2.5rem)) !important;
+        max-width: calc(100vw - 2.5rem) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 20px 50px rgba(11, 34, 57, 0.25) !important;
+    }
+    div[data-testid="stDialog"],
+    div[data-baseweb="modal"] > div {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 1.25rem !important;
+        box-sizing: border-box !important;
+    }
+    div[data-testid="stDialog"] [data-testid="stDialogContent"] {
+        padding: 1.1rem 1.2rem 1.25rem 1.2rem !important;
+    }
     @media (max-width: 768px) {
+        .block-container {
+            padding-left: 1.15rem !important;
+            padding-right: 1.15rem !important;
+            padding-top: 1.1rem !important;
+        }
+        div[data-testid="stDialog"] > div[role="dialog"],
+        div[data-baseweb="modal"] > div > div[role="dialog"] {
+            width: calc(100vw - 3rem) !important;
+            max-width: calc(100vw - 3rem) !important;
+            margin: auto !important;
+        }
+        div[data-testid="stDialog"],
+        div[data-baseweb="modal"] > div {
+            padding: 1.5rem !important;
+        }
         .sentify-hero { padding: 1.15rem 1.2rem; border-radius: 12px; }
         .sentify-hero h1 { font-size: 1.45rem; }
         .sentify-hero p { font-size: 0.9rem; }

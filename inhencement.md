@@ -4,7 +4,15 @@ A complete record of what changed in every version of **Sentify** (newest first)
 
 ---
 
-## `v1.0.4` — 2026-12-22 *(Latest)*
+## `v1.0.5` — 2026-12-22 *(Latest)*
+**Theme:** Scroll-to-Searching Feedback
+
+### Enhancements
+- **Instant Scroll to Searching (`app.py`):** Tapping **Analyze Product** now immediately scrolls smoothly down to the `#sentify-searching` anchor (right above the fetching/analyzing spinner), extracted into a shared `_scroll_to_element()` helper also used for `#sentify-results`.
+
+---
+
+## `v1.0.4` — 2026-12-22
 **Theme:** Pure Live Link-Only App, Polished Venom Animations & Always-Fresh Data
 
 ### Changes

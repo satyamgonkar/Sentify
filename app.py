@@ -622,7 +622,56 @@ with action_r:
 
 st.divider()
 
+def _scroll_to_element(element_id: str, nonce: int) -> None:
+    """Smoothly scroll Streamlit's active scroll container to an HTML anchor."""
+    components.html(
+        f"""
+        <script>
+          /* scroll-{element_id}-{nonce} */
+          (function () {{
+            var attempts = 0;
+            var timer = setInterval(function () {{
+              attempts += 1;
+              try {{
+                var doc = window.parent.document;
+                var el = doc.getElementById("{element_id}");
+                if (el) {{
+                  el.scrollIntoView({{ behavior: "smooth", block: "start" }});
+                  var winTop = el.getBoundingClientRect().top + (window.parent.scrollY || 0) - 12;
+                  window.parent.scrollTo({{ top: Math.max(0, winTop), behavior: "smooth" }});
+                  var containers = doc.querySelectorAll(
+                    'section[data-testid="stMain"], section.main, [data-testid="stAppViewContainer"]'
+                  );
+                  for (var i = 0; i < containers.length; i++) {{
+                    var c = containers[i];
+                    if (c.scrollHeight > c.clientHeight + 20) {{
+                      var topOffset = el.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop - 12;
+                      c.scrollTo({{ top: Math.max(0, topOffset), behavior: "smooth" }});
+                    }}
+                  }}
+                  clearInterval(timer);
+                }}
+              }} catch (e) {{
+                clearInterval(timer);
+              }}
+              if (attempts >= 20) {{
+                clearInterval(timer);
+              }}
+            }}, 100);
+          }})();
+        </script>
+        """,
+        height=0,
+    )
+
+
 # --- Execution Flow ---
+st.markdown('<div id="sentify-searching" style="scroll-margin-top:14px;height:1px;"></div>', unsafe_allow_html=True)
+
+if analyze_clicked and bool((url_text or "").strip()):
+    st.session_state["scroll_nonce"] += 1
+    _scroll_to_element("sentify-searching", st.session_state["scroll_nonce"])
+
 target_url = st.session_state["product_url"].strip()
 if not st.session_state["run_analysis"] or not target_url:
     st.markdown(
@@ -851,43 +900,4 @@ result_key = f"{bundle.platform}:{bundle.product_id}"
 if st.session_state.get("last_scrolled_product") != result_key:
     st.session_state["last_scrolled_product"] = result_key
     st.session_state["scroll_nonce"] += 1
-    nonce = st.session_state["scroll_nonce"]
-    components.html(
-        f"""
-        <script>
-          /* scroll-nonce-{nonce} */
-          (function () {{
-            var attempts = 0;
-            var timer = setInterval(function () {{
-              attempts += 1;
-              try {{
-                var doc = window.parent.document;
-                var el = doc.getElementById("sentify-results");
-                if (el && el.getBoundingClientRect().height > 0) {{
-                  el.scrollIntoView({{ behavior: "smooth", block: "start" }});
-                  var winTop = el.getBoundingClientRect().top + (window.parent.scrollY || 0) - 12;
-                  window.parent.scrollTo({{ top: Math.max(0, winTop), behavior: "smooth" }});
-                  var containers = doc.querySelectorAll(
-                    'section[data-testid="stMain"], section.main, [data-testid="stAppViewContainer"]'
-                  );
-                  for (var i = 0; i < containers.length; i++) {{
-                    var c = containers[i];
-                    if (c.scrollHeight > c.clientHeight + 20) {{
-                      var topOffset = el.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop - 12;
-                      c.scrollTo({{ top: Math.max(0, topOffset), behavior: "smooth" }});
-                    }}
-                  }}
-                  clearInterval(timer);
-                }}
-              }} catch (e) {{
-                clearInterval(timer);
-              }}
-              if (attempts >= 20) {{
-                clearInterval(timer);
-              }}
-            }}, 150);
-          }})();
-        </script>
-        """,
-        height=0,
-    )
+    _scroll_to_element("sentify-results", st.session_state["scroll_nonce"])

@@ -15,12 +15,7 @@ updated: 2026-12-22T12:50:00+05:30
 
 ## Last Action
 
-Shipped **`v1.0.4` (`versionCode 7`)** covering all 5 user requirements:
-1. Removed Quick Demo Products from `app.py` runtime and Android skeleton loader.
-2. Trimmed placeholder strictly to **`ENTER THE LINK`**.
-3. Verified **0** Meesho references across the entire repo (Amazon & Flipkart only).
-4. Added smooth `sentifyFadeUp`, `heroFlow`, card hover glow, and `z-index: 2` text layering paired with venom button animations.
-5. Enabled SQLite WAL mode + `10s` timeout (`src/cache.py`) and cache-busting cold launch (`?_t=<ms>`, `LOAD_NO_CACHE`, `clearCache`, `clearHistory`, NO `SwipeRefreshLayout`) in `MainActivity.kt` so new users always see updated DB/server state immediately.
+Added `#sentify-searching` anchor and immediate `_scroll_to_element("sentify-searching", nonce)` trigger on **Analyze Product** click in `app.py` (refactored shared scroll helper); bumped web version to **`1.0.5`** in `VERSION`, `inhencement.md`, and `.gsd/ROADMAP.md` (no `android/` change).
 
 ## Completed & Verified (Proof)
 

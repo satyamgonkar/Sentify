@@ -3,7 +3,9 @@ package com.sentify.app
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
+import android.os.Message
 import android.view.View
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
@@ -25,6 +27,22 @@ class MainActivity : AppCompatActivity() {
 
     private val appUrl = "https://sentify-1qxm.onrender.com/"
     private val appHost = "sentify-1qxm.onrender.com"
+
+    private fun isInternalHost(host: String): Boolean {
+        return host == appHost || host.endsWith(".onrender.com")
+    }
+
+    private fun openExternal(uri: Uri): Boolean {
+        return try {
+            val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,12 +71,63 @@ class MainActivity : AppCompatActivity() {
             setSupportZoom(false)
             builtInZoomControls = false
             displayZoomControls = false
+            javaScriptCanOpenWindowsAutomatically = true
+            setSupportMultipleWindows(true)
+        }
+
+        // Route all file/APK downloads directly to the phone's browser / download manager.
+        webView.setDownloadListener { url, _, _, _, _ ->
+            if (!url.isNullOrBlank()) {
+                openExternal(Uri.parse(url))
+            }
         }
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
                 progressBar.visibility = if (newProgress in 1..99) View.VISIBLE else View.GONE
+            }
+
+            // Intercept target="_blank" and window.open() links and launch them externally.
+            override fun onCreateWindow(
+                view: WebView?,
+                isDialog: Boolean,
+                isUserGesture: Boolean,
+                resultMsg: Message?
+            ): Boolean {
+                val href = view?.handler?.obtainMessage()
+                if (href != null) {
+                    view.requestFocusNodeHref(href)
+                    val tappedUrl = href.data?.getString("url")
+                    if (!tappedUrl.isNullOrBlank()) {
+                        val uri = Uri.parse(tappedUrl)
+                        if (!isInternalHost(uri.host.orEmpty())) {
+                            openExternal(uri)
+                            return false
+                        }
+                    }
+                }
+                val tempWebView = WebView(this@MainActivity).apply {
+                    webViewClient = object : WebViewClient() {
+                        override fun shouldOverrideUrlLoading(
+                            v: WebView?,
+                            request: WebResourceRequest?
+                        ): Boolean {
+                            val uri = request?.url ?: return true
+                            if (isInternalHost(uri.host.orEmpty())) {
+                                webView.loadUrl(uri.toString())
+                            } else {
+                                openExternal(uri)
+                            }
+                            v?.destroy()
+                            return true
+                        }
+                    }
+                }
+                val transport = resultMsg?.obj as? WebView.WebViewTransport ?: return false
+                transport.webView = tempWebView
+                resultMsg.sendToTarget()
+                return true
             }
         }
 
@@ -74,17 +143,10 @@ class MainActivity : AppCompatActivity() {
             ): Boolean {
                 val uri = request?.url ?: return false
                 val host = uri.host.orEmpty()
-                // Keep Sentify internal routes inside the app WebView.
-                if (host == appHost || host.endsWith(".onrender.com")) {
+                if (isInternalHost(host) && !uri.path.orEmpty().endsWith(".apk", ignoreCase = true)) {
                     return false
                 }
-                // Open external docs/links (Amazon, Flipkart, SerpApi, etc.) in the browser.
-                return try {
-                    startActivity(Intent(Intent.ACTION_VIEW, uri))
-                    true
-                } catch (_: Exception) {
-                    false
-                }
+                return openExternal(uri)
             }
 
             override fun onReceivedError(

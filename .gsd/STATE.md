@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Switched modal links in `app.py` from `target="_top"` (blocked by Streamlit Cloud's iframe sandbox) to real HTML `<a target="_blank" rel="noopener noreferrer">` tags (so they work in browsers & WebView when `setSupportMultipleWindows` is false) while keeping the venom animations and no copy box.
+Upgraded Android WebView wrapper to **`v1.0.2` (`versionCode 3`)** with Android 11+ `<queries>` intent visibility (`AndroidManifest.xml`), `DownloadListener`, and `onCreateWindow` (`target="_blank"` / `window.open()`) external browser routing so APK downloads and all external links open directly in Chrome/native apps without iframe errors. Kept `app.py` pointing directly to `v1.0.1` APK download URL as requested.
 
 ## Completed & Verified (Proof)
 

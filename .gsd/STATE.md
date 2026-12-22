@@ -15,7 +15,7 @@ updated: 2026-12-22T10:27:00+05:30
 
 ## Last Action
 
-Removed hosting URLs from `README.md` (`Try Sentify` links), cleaned hosting mention from `.github/workflows/build-apk.yml` release notes, and hid in-app Streamlit header/menu/footer/viewer-badge chrome via CSS in `app.py`.
+Added production `Dockerfile` (non-root `uid 1000`, `PORT:-7860`, healthcheck, writable `data/` cache dir) and `.dockerignore` (excludes `.env`, `.venv/`, `android/`, `.git/`) for badge-free container hosting on Hugging Face Spaces or Render.
 
 ## Completed & Verified (Proof)
 

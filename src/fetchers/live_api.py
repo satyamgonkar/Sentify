@@ -268,9 +268,8 @@ class LiveAPIAdapter(ReviewFetcher):
         if not self.api_key:
             raise FetchError(
                 f"Live review fetching for {parsed.platform.title()} (ID: {parsed.product_id}) "
-                "requires a free SERPAPI_KEY (250 free searches/month at serpapi.com). "
-                "Paste your key in the sidebar under 'SerpApi Key' or set SERPAPI_KEY in .env, "
-                "or try one of the indexed demo product links below."
+                "is currently unavailable because server configuration (SERPAPI_KEY) is missing. "
+                "Try one of the indexed demo product links below."
             )
 
         if parsed.platform == "amazon":

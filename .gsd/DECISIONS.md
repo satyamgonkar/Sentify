@@ -49,6 +49,13 @@
 - **Decision**: Add lightweight Kotlin WebView wrapper (`android/`, `minSdk 26`, `compileSdk 35`) pointing to `https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/`, built automatically by `.github/workflows/build-apk.yml` and published to GitHub Releases as `Sentify.apk`.
 - **Consequences**: Free cloud APK builds, zero secrets inside the APK, one-tap download link for Android users.
 
+## [DEC-008] Remove End-User API Key Sidebar
+**Date**: 2026-12-22
+**Status**: Accepted
+- **Context**: User does not want end users asked for API keys inside Sentify.
+- **Decision**: Remove the entire Streamlit sidebar, hide sidebar chrome via CSS, and load keys strictly from server-side `.env` / `st.secrets`. Clean user-facing labels to `Live` / `Cached` / `Demo Catalog` and `AI Summary` / `Instant Summary`.
+- **Consequences**: Clean consumer-ready URL-only UI on both Web and Android APK.
+
 ---
 
 *Last updated: 2026-12-21*

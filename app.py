@@ -30,12 +30,15 @@ st.set_page_config(
     page_title="Sentify — Product Sentiment & Rating Analyzer",
     page_icon="🔍",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 CUSTOM_CSS = """
 <style>
     .main { background-color: #F7F9FC; }
+    [data-testid="stSidebar"], [data-testid="collapsedControl"], [data-testid="stSidebarCollapsedControl"] {
+        display: none !important;
+    }
     .sentify-hero {
         background: linear-gradient(125deg, #0B2239 0%, #123B5D 65%, #14A098 100%);
         color: white;
@@ -145,50 +148,13 @@ def _get_config(key: str, default: str = "") -> str:
         return default
 
 
-# --- Sidebar ---
-with st.sidebar:
-    st.markdown("### Sentify Settings")
-    env_serpapi_key = _get_config("SERPAPI_KEY", "")
-    serpapi_key_input = st.text_input(
-        "SerpApi Key (live Amazon & Flipkart)",
-        type="password",
-        placeholder="Free key from serpapi.com (250/mo)",
-        help="Optional free key from serpapi.com. Fetches live Amazon & Flipkart reviews (1 call per new product; cached locally in SQLite so repeat lookups cost 0 quota). Meesho uses demo catalog.",
-    )
-    active_serpapi_key = (serpapi_key_input or env_serpapi_key).strip()
-
-    env_key = _get_config("GEMINI_API_KEY", "")
-    api_key_input = st.text_input(
-        "Gemini Free API Key (optional)",
-        type="password",
-        placeholder="Paste key from Google AI Studio",
-        help="Free key from aistudio.google.com/app/apikey. Used ONLY for AI summary, strengths/concerns, and mismatch insights. Works offline without it.",
-    )
-    active_gemini_key = (api_key_input or env_key).strip()
-    model_options = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash"]
-    env_model = _get_config("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
-    if env_model and env_model not in model_options:
-        model_options.insert(0, env_model)
-    selected_model = st.selectbox(
-        "Gemini Model",
-        options=model_options,
-        index=model_options.index(env_model) if env_model in model_options else 0,
-    )
-    force_refresh_ai = st.checkbox("Regenerate AI summary (skip cache)", value=False)
-    force_refresh_reviews = st.checkbox("Refetch live reviews (uses SerpApi quota)", value=False)
-
-    st.divider()
-    st.markdown("### How URL Fetching Works")
-    st.info(
-        "- **Live mode (`SERPAPI_KEY`):** Fetches live **Amazon** & **Flipkart** reviews via SerpApi (250 free/mo) and caches them in SQLite.\n"
-        "- **Demo mode:** 6 indexed multi-domain products (including **Meesho**) work offline with zero API keys.\n"
-        "- **AI summaries (`GEMINI_API_KEY`):** 1 compact Gemini call cached in SQLite, with rule-based fallback."
-    )
-    if st.button("Clear Local Cache", width="stretch"):
-        cache.clear()
-        st.success("Cache cleared.")
-
-    st.caption("BGI Mandideep • Minor Project\nSatyam • Pratham • Priya • Rajnandani")
+# Server-side configuration (.env locally or Streamlit Secrets in production).
+# End users are never prompted to supply API keys.
+active_serpapi_key = _get_config("SERPAPI_KEY", "")
+active_gemini_key = _get_config("GEMINI_API_KEY", "")
+selected_model = _get_config("GEMINI_MODEL", DEFAULT_GEMINI_MODEL) or DEFAULT_GEMINI_MODEL
+force_refresh_ai = False
+force_refresh_reviews = False
 
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
@@ -273,7 +239,7 @@ if bundle is None:
             bundle = catalog.fetch(parsed)
             cache.set_bundle(bundle)
         else:
-            with st.spinner(f"Fetching live reviews for {parsed.platform.title()} ({parsed.product_id}) via SerpApi..."):
+            with st.spinner(f"Fetching live reviews for {parsed.platform.title()} ({parsed.product_id})..."):
                 bundle = live_api.fetch(parsed)
             cache.set_bundle(bundle)
     except FetchError as err:
@@ -293,9 +259,9 @@ with st.spinner("Cleaning reviews, scoring sentiment, and building diagnostics..
     )
 
 # --- Product Header ---
-source_label = "Cached" if bundle.data_source == "cache" else ("Live API (SerpApi)" if bundle.data_source == "live_api" else "Demo Catalog")
+source_label = "Cached" if bundle.data_source == "cache" else ("Live" if bundle.data_source == "live_api" else "Demo Catalog")
 ai_pill_cls = "pill-green" if insight.source == "gemini_ai" else "pill-amber"
-ai_pill_txt = f"Gemini AI ({insight.model_name})" if insight.source == "gemini_ai" else "Rule-Based Summary"
+ai_pill_txt = "AI Summary" if insight.source == "gemini_ai" else "Instant Summary"
 
 st.markdown(
     f"""

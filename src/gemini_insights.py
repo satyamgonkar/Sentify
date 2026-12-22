@@ -140,7 +140,7 @@ def generate_gemini_insight(
     if not key:
         return _build_rule_based_insight(
             analysis,
-            status_message="No GEMINI_API_KEY configured — showing instant rule-based summary. Add a free Gemini key in the sidebar or .env to enable AI summaries.",
+            status_message="Showing instant rule-based summary.",
         )
 
     if cache and not force_refresh:

@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-22T10:27:00+05:30
+updated: 2026-12-22T10:52:00+05:30
 ---
 
 # Project State
@@ -7,15 +7,15 @@ updated: 2026-12-22T10:27:00+05:30
 ## Current Position
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
-**Phase:** 6 - Android APK Distribution
-**Status:** complete (Live web + APK GREEN + centered mobile-spaced Support Us popup!)
-**Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
+**Phase:** 7 - Badge-Free Container Hosting (Render / HF Spaces)
+**Status:** ready to deploy (`Dockerfile`, `.dockerignore`, `render.yaml` pushed!)
+**Current Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
 **APK Releases URL:** https://github.com/satyamgonkar/Sentify/releases/latest
-**Plan:** Phase 6 complete; only optional Plan 5.3 (Kaggle CSV / presentation slide polish) remains
+**Plan:** Plan 7.2 (Create Render Blueprint, paste keys privately, then swap URL in `MainActivity.kt`)
 
 ## Last Action
 
-Added production `Dockerfile` (non-root `uid 1000`, `PORT:-7860`, healthcheck, writable `data/` cache dir) and `.dockerignore` (excludes `.env`, `.venv/`, `android/`, `.git/`) for badge-free container hosting on Hugging Face Spaces or Render.
+Added `render.yaml` Blueprint (`runtime: docker`, `plan: free`, `region: singapore`, `/_stcore/health`, `sync: false` for secrets) and synced `.gsd/ROADMAP.md` (added Phase 7, updated progress table).
 
 ## Completed & Verified (Proof)
 

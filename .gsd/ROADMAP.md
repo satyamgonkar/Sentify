@@ -6,8 +6,8 @@ updated: 2026-12-21T14:25:00+05:30
 
 # Roadmap
 
-> **Current Phase:** 5 - Live Verification, Real Datasets & Deck Polish
-> **Status:** planning
+> **Current Phase:** 7 - Badge-Free Container Hosting (Render / HF Spaces)
+> **Status:** ready to deploy (`Dockerfile` + `render.yaml` pushed)
 
 ## Must-Haves (from SPEC)
 
@@ -16,7 +16,7 @@ updated: 2026-12-21T14:25:00+05:30
 - [x] Sentiment scoring, mismatch detection, complaint drivers, and `GOOD` / `AVERAGE` / `WASTE` verdict
 - [x] Free Streamlit dashboard with 5 charts and word clouds
 - [x] Gemini Free API integration with SQLite cache and rule-based offline fallback
-- [ ] Live Gemini API verification & browser visual screenshot verification
+- [x] Live Gemini API verification & browser visual screenshot verification
 - [ ] Presentation slide updates (real numbers on Slide 6, Limitations on Slide 9)
 
 ---
@@ -93,6 +93,17 @@ updated: 2026-12-21T14:25:00+05:30
 
 ---
 
+### Phase 7: Badge-Free Container Hosting
+**Status:** 🔄 In Progress
+**Objective:** Deploy Sentify inside our own Docker container (Render free tier / Hugging Face Spaces) so the external *"Hosted with Streamlit"* badge is completely gone, then point `Sentify.apk` to the new URL.
+**Depends on:** Phase 6
+
+**Plans:**
+- [x] Plan 7.1: Add `Dockerfile`, `.dockerignore`, and `render.yaml` Blueprint (`region: singapore`, `healthCheckPath: /_stcore/health`)
+- [ ] Plan 7.2: Deploy container on Render (enter `SERPAPI_KEY` + `GEMINI_API_KEY` privately), update `MainActivity.kt` URL, and rebuild `Sentify.apk`
+
+---
+
 ## Progress Summary
 
 | Phase | Status | Plans | Complete |
@@ -101,7 +112,9 @@ updated: 2026-12-21T14:25:00+05:30
 | 2 | ✅ | 2/2 | 100% |
 | 3 | ✅ | 2/2 | 100% |
 | 4 | ✅ | 2/2 | 100% |
-| 5 | ⬜ | 0/3 | 0% |
+| 5 | 🔄 | 3/4 | 75% |
+| 6 | ✅ | 3/3 | 100% |
+| 7 | 🔄 | 1/2 | 50% |
 
 ---
 

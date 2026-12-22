@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sentify
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: SERPAPI_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite

@@ -371,10 +371,10 @@ def show_update_dialog() -> None:
                 <br><span style="font-size:0.82rem;">(If Android asks, uninstall the old app once before installing the update.)</span>
             </p>
         </div>
-        <a href="{LATEST_APK_DIRECT_URL}" target="_top" class="venom-btn venom-primary">
+        <a href="{LATEST_APK_DIRECT_URL}" target="_blank" rel="noopener noreferrer" class="venom-btn venom-primary">
             ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.1)
         </a>
-        <a href="{LATEST_RELEASE_PAGE_URL}" target="_top" class="venom-btn venom-secondary">
+        <a href="{LATEST_RELEASE_PAGE_URL}" target="_blank" rel="noopener noreferrer" class="venom-btn venom-secondary">
             📦&nbsp;&nbsp;Open Release Page in Browser
         </a>
         """,
@@ -397,13 +397,13 @@ def show_support_dialog() -> None:
                 You're about to uncover the real story behind product ratings. Support us &amp; stay connected for updates:
             </p>
         </div>
-        <a href="https://www.instagram.com/it.sattyam/" target="_top" class="venom-btn venom-secondary">
+        <a href="https://www.instagram.com/it.sattyam/" target="_blank" rel="noopener noreferrer" class="venom-btn venom-secondary">
             📸&nbsp;&nbsp;Instagram — @it.sattyam
         </a>
-        <a href="https://github.com/satyamgonkar" target="_top" class="venom-btn venom-secondary">
+        <a href="https://github.com/satyamgonkar" target="_blank" rel="noopener noreferrer" class="venom-btn venom-secondary">
             💻&nbsp;&nbsp;GitHub — @satyamgonkar
         </a>
-        <a href="https://www.linkedin.com/in/satyamgonkar/" target="_top" class="venom-btn venom-secondary">
+        <a href="https://www.linkedin.com/in/satyamgonkar/" target="_blank" rel="noopener noreferrer" class="venom-btn venom-secondary">
             🔗&nbsp;&nbsp;LinkedIn — Satyam Gonkar
         </a>
         <div style="height:0.35rem;"></div>

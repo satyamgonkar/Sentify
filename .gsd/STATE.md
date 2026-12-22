@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Added sleek venom liquid-sheen sweep, radial click/tap ripple burst, dark-navy-to-teal ink hover/active morph, and press-scale feedback across all Streamlit buttons and modal links (`.venom-btn`, `.venom-primary`, `.venom-secondary`) in `app.py`, with `prefers-reduced-motion` support.
+Switched modal links in `app.py` from `target="_top"` (blocked by Streamlit Cloud's iframe sandbox) to real HTML `<a target="_blank" rel="noopener noreferrer">` tags (so they work in browsers & WebView when `setSupportMultipleWindows` is false) while keeping the venom animations and no copy box.
 
 ## Completed & Verified (Proof)
 

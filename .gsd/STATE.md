@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Replaced `"Open Release Page in Browser"` inside `show_update_dialog()` with a venom-animated **`📋 Copy Link`** button (`components.html`, full URL hidden) that copies the direct `v1.0.1` APK link via Clipboard API + `execCommand` fallback and swaps to **`✅ Copied! Paste it in your browser`** only after copy succeeds.
+Updated `app.py` to hide **Quick Demo Product Links** once a user enters a product link (showing a clean `↩ Clear Link & Show Demo Products` button instead) and smoothly auto-scroll straight to `#sentify-results` whenever fresh results render.
 
 ## Completed & Verified (Proof)
 

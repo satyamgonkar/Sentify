@@ -557,6 +557,8 @@ if "product_url" not in st.session_state:
     st.session_state["product_url"] = ""
 if "run_analysis" not in st.session_state:
     st.session_state["run_analysis"] = False
+if "last_scrolled_product" not in st.session_state:
+    st.session_state["last_scrolled_product"] = ""
 
 input_col, btn_col = st.columns([5, 1.2], vertical_alignment="bottom")
 with input_col:
@@ -571,29 +573,47 @@ with btn_col:
 
 if analyze_clicked:
     st.session_state["product_url"] = url_text
-    st.session_state["run_analysis"] = True
+    st.session_state["run_analysis"] = bool((url_text or "").strip())
+    st.session_state["last_scrolled_product"] = ""
 
-# --- One-click Demo Product Chips (Fashion + General E-Commerce) ---
-chip_hdr_col, support_btn_col = st.columns([4.8, 1.2], vertical_alignment="center")
-with chip_hdr_col:
-    st.markdown("<div style='font-size:0.84rem;color:#475569;margin:0.35rem 0 0.25rem 0;'><b>Quick Demo Product Links</b> (Fashion • Electronics • Home &amp; Kitchen • Beauty):</div>", unsafe_allow_html=True)
-with support_btn_col:
-    if st.button("💙 Support Us", key="open_support_btn", width="stretch"):
-        show_support_dialog()
-demo_items = catalog.list_products()
-chip_cols = st.columns(3)
-verdict_emoji = {"GOOD": "🟢", "AVERAGE": "🟡", "WASTE": "🔴"}
+# --- Hide Quick Demo Links once a link is entered ---
+has_entered_link = bool((url_text or "").strip()) or bool(
+    st.session_state["run_analysis"] and st.session_state["product_url"].strip()
+)
 
-for idx, item in enumerate(demo_items):
-    cat_label = CATEGORY_LABELS.get(item["category"], item["category"].title())
-    badge = verdict_emoji.get(item["expected_verdict"], "⚪")
-    short_title = item["title"] if len(item["title"]) <= 34 else item["title"][:31] + "..."
-    label = f"{badge} {short_title}  •  {item['platform'].title()} ({cat_label})"
-    with chip_cols[idx % 3]:
-        if st.button(label, key=f"demo_{item['product_id']}", width="stretch"):
-            st.session_state["product_url"] = item["sample_url"]
-            st.session_state["run_analysis"] = True
+if not has_entered_link:
+    chip_hdr_col, support_btn_col = st.columns([4.8, 1.2], vertical_alignment="center")
+    with chip_hdr_col:
+        st.markdown("<div style='font-size:0.84rem;color:#475569;margin:0.35rem 0 0.25rem 0;'><b>Quick Demo Product Links</b> (Fashion • Electronics • Home &amp; Kitchen • Beauty):</div>", unsafe_allow_html=True)
+    with support_btn_col:
+        if st.button("💙 Support Us", key="open_support_btn", width="stretch"):
+            show_support_dialog()
+    demo_items = catalog.list_products()
+    chip_cols = st.columns(3)
+    verdict_emoji = {"GOOD": "🟢", "AVERAGE": "🟡", "WASTE": "🔴"}
+
+    for idx, item in enumerate(demo_items):
+        cat_label = CATEGORY_LABELS.get(item["category"], item["category"].title())
+        badge = verdict_emoji.get(item["expected_verdict"], "⚪")
+        short_title = item["title"] if len(item["title"]) <= 34 else item["title"][:31] + "..."
+        label = f"{badge} {short_title}  •  {item['platform'].title()} ({cat_label})"
+        with chip_cols[idx % 3]:
+            if st.button(label, key=f"demo_{item['product_id']}", width="stretch"):
+                st.session_state["product_url"] = item["sample_url"]
+                st.session_state["run_analysis"] = True
+                st.session_state["last_scrolled_product"] = ""
+                st.rerun()
+else:
+    action_l, action_r = st.columns([4.8, 1.2], vertical_alignment="center")
+    with action_l:
+        if st.button("↩ Clear Link & Show Demo Products", key="reset_to_demos_btn"):
+            st.session_state["product_url"] = ""
+            st.session_state["run_analysis"] = False
+            st.session_state["last_scrolled_product"] = ""
             st.rerun()
+    with action_r:
+        if st.button("💙 Support Us", key="open_support_btn", width="stretch"):
+            show_support_dialog()
 
 st.divider()
 
@@ -653,7 +673,7 @@ ai_pill_txt = "AI Summary" if insight.source == "gemini_ai" else "Instant Summar
 
 st.markdown(
     f"""
-    <div style="margin-bottom:0.8rem;">
+    <div id="sentify-results" style="scroll-margin-top:14px;margin-bottom:0.8rem;">
         <span class="pill pill-navy">{bundle.platform.upper()}</span>
         <span class="pill pill-teal">{analysis.category_label}</span>
         <span class="pill pill-navy">ID: {bundle.product_id}</span>
@@ -671,6 +691,23 @@ st.markdown(
 )
 
 # --- Verdict Banner + KPIs ---
+result_key = f"{bundle.platform}:{bundle.product_id}"
+if st.session_state.get("last_scrolled_product") != result_key:
+    st.session_state["last_scrolled_product"] = result_key
+    components.html(
+        """
+        <script>
+          setTimeout(function () {
+            try {
+              var el = window.parent.document.getElementById("sentify-results");
+              if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+            } catch (e) {}
+          }, 180);
+        </script>
+        """,
+        height=0,
+    )
+
 v_col, k1, k2, k3, k4 = st.columns([1.8, 1, 1, 1, 1])
 with v_col:
     st.markdown(

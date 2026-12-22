@@ -4,7 +4,16 @@ A complete record of what changed in every version of **Sentify** (newest first)
 
 ---
 
-## `v1.0.2` — 2026-12-22 *(Latest)*
+## `v1.0.3` — 2026-12-22 *(Latest)*
+**Theme:** Clean Android Scrolling & Standard Versioning
+
+### Enhancements
+- **Removed Pull-to-Refresh Wrapper (`MainActivity.kt`, `activity_main.xml`):** Removed `SwipeRefreshLayout` so scrolling inside charts, tables, and reviews stays completely smooth while preserving the `0ms` native skeleton loading screen and `LOAD_NO_CACHE` fresh startup loading (`versionCode 6`).
+- **Versioning Protocol & Sync (`ae89289`):** Saved SemVer (`VERSION` `1.0.3`) and Android `versionCode` increment rules in `PROJECT_RULES.md`, `.gemini/GEMINI.md`, and `.gsd/DECISIONS.md` (`DEC-009`).
+
+---
+
+## `v1.0.2` — 2026-12-22
 **Theme:** Reliable External Links, APK Downloads & Interactive Button Animations
 
 ### Enhancements

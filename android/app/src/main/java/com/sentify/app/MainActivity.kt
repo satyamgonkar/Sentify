@@ -24,11 +24,9 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var swipeRefresh: SwipeRefreshLayout
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
     private lateinit var errorView: LinearLayout
@@ -123,7 +121,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        swipeRefresh = findViewById(R.id.swipeRefresh)
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
         errorView = findViewById(R.id.errorView)
@@ -131,14 +128,6 @@ class MainActivity : AppCompatActivity() {
         skeletonPulseGroup = findViewById(R.id.skeletonPulseGroup)
         loadingStatusText = findViewById(R.id.loadingStatusText)
         val retryButton: Button = findViewById(R.id.retryButton)
-
-        swipeRefresh.setColorSchemeResources(R.color.sentify_teal, R.color.sentify_navy)
-        swipeRefresh.setOnChildScrollUpCallback { _, _ -> webView.scrollY > 0 }
-        swipeRefresh.setOnRefreshListener {
-            showSkeleton()
-            webView.clearCache(true)
-            webView.reload()
-        }
 
         retryButton.setOnClickListener {
             errorView.visibility = View.GONE
@@ -175,9 +164,6 @@ class MainActivity : AppCompatActivity() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
                 progressBar.visibility = if (!skeletonHidden || newProgress !in 1..99) View.GONE else View.VISIBLE
-                if (newProgress >= 100) {
-                    swipeRefresh.isRefreshing = false
-                }
             }
 
             // Intercept target="_blank" and window.open() links and launch them externally.
@@ -230,7 +216,6 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
-                swipeRefresh.isRefreshing = false
                 waitForStreamlitMount()
             }
 
@@ -252,7 +237,6 @@ class MainActivity : AppCompatActivity() {
                 error: WebResourceError?
             ) {
                 if (request?.isForMainFrame == true) {
-                    swipeRefresh.isRefreshing = false
                     hideSkeleton()
                     webView.visibility = View.GONE
                     errorView.visibility = View.VISIBLE

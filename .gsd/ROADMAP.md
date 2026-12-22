@@ -1,7 +1,7 @@
 ---
 milestone: Sentify v1.0 (Minor Project MVP)
-version: 1.0.2
-updated: 2026-12-22T12:20:00+05:30
+version: 1.0.3
+updated: 2026-12-22T12:25:00+05:30
 ---
 
 # Roadmap

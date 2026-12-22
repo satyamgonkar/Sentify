@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Saved canonical **Versioning & Release Protocol** into `PROJECT_RULES.md`, `.gemini/GEMINI.md`, and `.gsd/DECISIONS.md` (`DEC-009`), and synced `VERSION` (`1.6.0` → `1.0.2`) and `.gsd/ROADMAP.md` (`1.0.2`).
+Removed `SwipeRefreshLayout` pull-to-refresh from Android (`MainActivity.kt`, `activity_main.xml`, `build.gradle.kts`) while keeping the `0ms` native skeleton loading screen and `LOAD_NO_CACHE`. Followed `PROJECT_RULES.md` Versioning Protocol to bump all targets cleanly to **`1.0.3`** (`versionCode 6`).
 
 ## Completed & Verified (Proof)
 

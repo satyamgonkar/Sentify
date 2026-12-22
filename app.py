@@ -334,7 +334,7 @@ selected_model = _get_config("GEMINI_MODEL", DEFAULT_GEMINI_MODEL) or DEFAULT_GE
 live_api = LiveAPIAdapter(api_key=active_serpapi_key)
 
 
-LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/download/v1.0.1/Sentify.apk"
+LATEST_APK_DIRECT_URL = "https://github.com/satyamgonkar/Sentify/releases/download/v1.0.3/Sentify.apk"
 
 
 def _is_legacy_streamlit_host() -> bool:
@@ -350,7 +350,7 @@ def _is_legacy_streamlit_host() -> bool:
         return False
 
 
-@st.dialog("Update Available (v1.0.1)")
+@st.dialog("Update Available (v1.0.3)")
 def show_update_dialog() -> None:
     """Prompt users on the old v1.0.0 APK / legacy host to install the new APK."""
     st.markdown(
@@ -360,12 +360,12 @@ def show_update_dialog() -> None:
                 <b>New Sentify APK is ready! 🚀</b>
             </p>
             <p style="font-size:0.9rem;color:#64748B;margin:0;">
-                You're running an older version of Sentify. Update to <b>v1.0.1</b> for the latest, cleanest app experience.
+                You're running an older version of Sentify. Update to <b>v1.0.3</b> for the latest, cleanest app experience.
                 <br><span style="font-size:0.82rem;">(If Android asks, uninstall the old app once before installing the update.)</span>
             </p>
         </div>
         <a href="{LATEST_APK_DIRECT_URL}" target="_blank" rel="noopener noreferrer" class="venom-btn venom-primary">
-            ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.1)
+            ⬇️&nbsp;&nbsp;Download Sentify APK (v1.0.3)
         </a>
         """,
         unsafe_allow_html=True,

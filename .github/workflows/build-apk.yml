@@ -47,8 +47,8 @@ jobs:
       - name: Publish GitHub Release (latest)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Sentify Android App v1.0.0
+          tag_name: v1.0.1
+          name: Sentify Android App v1.0.1
           body: |
             Installable Android APK for **Sentify** (E-Commerce Product Sentiment & Rating Analyzer).
 

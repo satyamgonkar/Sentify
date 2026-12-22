@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-22T10:52:00+05:30
+updated: 2026-12-22T11:02:00+05:30
 ---
 
 # Project State
@@ -7,15 +7,15 @@ updated: 2026-12-22T10:52:00+05:30
 ## Current Position
 
 **Milestone:** Sentify v1.0 (Minor Project MVP)
-**Phase:** 7 - Badge-Free Container Hosting (Render / HF Spaces)
-**Status:** ready to deploy (`Dockerfile`, `.dockerignore`, `render.yaml` pushed!)
-**Current Live URL:** https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/
+**Phase:** 7 - Badge-Free Container Hosting (Render)
+**Status:** complete (Deployed on Render Docker — ZERO *"Hosted with Streamlit"* badge! Rebuilding `Sentify.apk` v1.0.1)
+**Live URL:** https://sentify-1qxm.onrender.com
 **APK Releases URL:** https://github.com/satyamgonkar/Sentify/releases/latest
-**Plan:** Plan 7.2 (Create Render Blueprint, paste keys privately, then swap URL in `MainActivity.kt`)
+**Plan:** Phase 7 complete; wait ~2–3 mins for `v1.0.1` APK release to turn green
 
 ## Last Action
 
-Added `render.yaml` Blueprint (`runtime: docker`, `plan: free`, `region: singapore`, `/_stcore/health`, `sync: false` for secrets) and synced `.gsd/ROADMAP.md` (added Phase 7, updated progress table).
+Switched Android WebView wrapper (`MainActivity.kt`, `versionCode 2` / `v1.0.1`) to the live badge-free Render deployment (`https://sentify-1qxm.onrender.com/`) and triggered GitHub Actions APK rebuild (`v1.0.1`).
 
 ## Completed & Verified (Proof)
 

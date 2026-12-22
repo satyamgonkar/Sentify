@@ -94,13 +94,13 @@ updated: 2026-12-21T14:25:00+05:30
 ---
 
 ### Phase 7: Badge-Free Container Hosting
-**Status:** 🔄 In Progress
+**Status:** ✅ Complete
 **Objective:** Deploy Sentify inside our own Docker container (Render free tier / Hugging Face Spaces) so the external *"Hosted with Streamlit"* badge is completely gone, then point `Sentify.apk` to the new URL.
 **Depends on:** Phase 6
 
 **Plans:**
 - [x] Plan 7.1: Add `Dockerfile`, `.dockerignore`, and `render.yaml` Blueprint (`region: singapore`, `healthCheckPath: /_stcore/health`)
-- [ ] Plan 7.2: Deploy container on Render (enter `SERPAPI_KEY` + `GEMINI_API_KEY` privately), update `MainActivity.kt` URL, and rebuild `Sentify.apk`
+- [x] Plan 7.2: Deploy live on Render (`https://sentify-1qxm.onrender.com`), update `MainActivity.kt` URL, and trigger `v1.0.1` APK rebuild
 
 ---
 
@@ -114,7 +114,7 @@ updated: 2026-12-21T14:25:00+05:30
 | 4 | ✅ | 2/2 | 100% |
 | 5 | 🔄 | 3/4 | 75% |
 | 6 | ✅ | 3/3 | 100% |
-| 7 | 🔄 | 1/2 | 50% |
+| 7 | ✅ | 2/2 | 100% |
 
 ---
 

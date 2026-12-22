@@ -23,8 +23,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressBar: ProgressBar
     private lateinit var errorView: LinearLayout
 
-    private val appUrl = "https://sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app/"
-    private val appHost = "sentify-5f4hyb5urgz9b5mjtyjcfn.streamlit.app"
+    private val appUrl = "https://sentify-1qxm.onrender.com/"
+    private val appHost = "sentify-1qxm.onrender.com"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -74,8 +74,8 @@ class MainActivity : AppCompatActivity() {
             ): Boolean {
                 val uri = request?.url ?: return false
                 val host = uri.host.orEmpty()
-                // Keep Sentify & Streamlit internal routes inside the app WebView.
-                if (host == appHost || host.endsWith(".streamlit.app") || host.endsWith(".streamlit.io")) {
+                // Keep Sentify internal routes inside the app WebView.
+                if (host == appHost || host.endsWith(".onrender.com")) {
                     return false
                 }
                 // Open external docs/links (Amazon, Flipkart, SerpApi, etc.) in the browser.

@@ -15,7 +15,7 @@ updated: 2026-12-22T11:04:30+05:30
 
 ## Last Action
 
-Hardened Android `v1.0.2` (`versionCode 4`) with `WebSettings.LOAD_NO_CACHE`, `clearCache(true)` on cold start, and pull-down `SwipeRefreshLayout` (`MainActivity.kt` + `activity_main.xml` + `build.gradle.kts`), added `window.parent.scrollTo` fallback in `app.py`, cleaned unused `nltk` from `requirements.txt` and dead variables in `app.py`, and triggered fresh `v1.0.2` APK + Render build.
+Added native Android shimmering skeleton loading overlay (`skeletonOverlay` in `activity_main.xml` + `MainActivity.kt`, `versionCode 5`) matching Sentify's layout, showing instantly at 0ms on app open/refresh and cross-fading smoothly once `[data-testid="stMain"]` mounts. Previous build `ad50ff7` confirmed green ✅.
 
 ## Completed & Verified (Proof)
 

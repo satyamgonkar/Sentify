@@ -4,4 +4,6 @@
     <string name="offline_title">Unable to connect</string>
     <string name="offline_message">Check your internet connection or give the server a moment to wake up, then tap Retry.</string>
     <string name="retry">Retry</string>
+    <string name="loading_status">Loading Sentify...</string>
+    <string name="loading_waking">Waking up server, almost ready...</string>
 </resources>

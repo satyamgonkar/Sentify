@@ -1,12 +1,17 @@
 package com.sentify.app
 
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.Message
 import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -16,6 +21,7 @@ import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -26,9 +32,75 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var progressBar: ProgressBar
     private lateinit var errorView: LinearLayout
+    private lateinit var skeletonOverlay: LinearLayout
+    private lateinit var skeletonPulseGroup: LinearLayout
+    private lateinit var loadingStatusText: TextView
+
+    private var shimmerAnimator: ObjectAnimator? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var skeletonHidden = false
+    private var mountCheckCount = 0
 
     private val appUrl = "https://sentify-1qxm.onrender.com/"
     private val appHost = "sentify-1qxm.onrender.com"
+
+    private val wakingRunnable = Runnable {
+        if (!skeletonHidden) {
+            loadingStatusText.setText(R.string.loading_waking)
+        }
+    }
+
+    private fun showSkeleton() {
+        skeletonHidden = false
+        mountCheckCount = 0
+        loadingStatusText.setText(R.string.loading_status)
+        skeletonOverlay.animate().cancel()
+        skeletonOverlay.alpha = 1f
+        skeletonOverlay.visibility = View.VISIBLE
+
+        if (shimmerAnimator == null) {
+            shimmerAnimator = ObjectAnimator.ofFloat(skeletonPulseGroup, "alpha", 0.38f, 1.0f).apply {
+                duration = 800L
+                repeatMode = ValueAnimator.REVERSE
+                repeatCount = ValueAnimator.INFINITE
+                interpolator = AccelerateDecelerateInterpolator()
+            }
+        }
+        if (shimmerAnimator?.isRunning != true) {
+            shimmerAnimator?.start()
+        }
+        mainHandler.removeCallbacks(wakingRunnable)
+        mainHandler.postDelayed(wakingRunnable, 4500L)
+    }
+
+    private fun hideSkeleton() {
+        if (skeletonHidden) return
+        skeletonHidden = true
+        mainHandler.removeCallbacks(wakingRunnable)
+        shimmerAnimator?.cancel()
+        skeletonOverlay.animate()
+            .alpha(0f)
+            .setDuration(280L)
+            .withEndAction {
+                skeletonOverlay.visibility = View.GONE
+            }
+            .start()
+    }
+
+    private fun waitForStreamlitMount() {
+        if (skeletonHidden) return
+        mountCheckCount += 1
+        webView.evaluateJavascript(
+            "(function(){var m=document.querySelector('[data-testid=\"stMain\"],[data-testid=\"stAppViewContainer\"]');return m&&m.children&&m.children.length>0?'1':'0';})()"
+        ) { value ->
+            if (skeletonHidden) return@evaluateJavascript
+            if (value == "\"1\"" || mountCheckCount >= 24) {
+                hideSkeleton()
+            } else {
+                mainHandler.postDelayed({ waitForStreamlitMount() }, 250L)
+            }
+        }
+    }
 
     private fun isInternalHost(host: String): Boolean {
         return host == appHost || host.endsWith(".onrender.com")
@@ -55,12 +127,15 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         progressBar = findViewById(R.id.progressBar)
         errorView = findViewById(R.id.errorView)
+        skeletonOverlay = findViewById(R.id.skeletonOverlay)
+        skeletonPulseGroup = findViewById(R.id.skeletonPulseGroup)
+        loadingStatusText = findViewById(R.id.loadingStatusText)
         val retryButton: Button = findViewById(R.id.retryButton)
 
         swipeRefresh.setColorSchemeResources(R.color.sentify_teal, R.color.sentify_navy)
-        // Only trigger pull-to-refresh when scrolled to the very top of the page.
         swipeRefresh.setOnChildScrollUpCallback { _, _ -> webView.scrollY > 0 }
         swipeRefresh.setOnRefreshListener {
+            showSkeleton()
             webView.clearCache(true)
             webView.reload()
         }
@@ -68,6 +143,7 @@ class MainActivity : AppCompatActivity() {
         retryButton.setOnClickListener {
             errorView.visibility = View.GONE
             webView.visibility = View.VISIBLE
+            showSkeleton()
             webView.clearCache(true)
             webView.loadUrl(appUrl)
         }
@@ -98,7 +174,7 @@ class MainActivity : AppCompatActivity() {
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progressBar.progress = newProgress
-                progressBar.visibility = if (newProgress in 1..99) View.VISIBLE else View.GONE
+                progressBar.visibility = if (!skeletonHidden || newProgress !in 1..99) View.GONE else View.VISIBLE
                 if (newProgress >= 100) {
                     swipeRefresh.isRefreshing = false
                 }
@@ -155,6 +231,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 swipeRefresh.isRefreshing = false
+                waitForStreamlitMount()
             }
 
             override fun shouldOverrideUrlLoading(
@@ -176,6 +253,7 @@ class MainActivity : AppCompatActivity() {
             ) {
                 if (request?.isForMainFrame == true) {
                     swipeRefresh.isRefreshing = false
+                    hideSkeleton()
                     webView.visibility = View.GONE
                     errorView.visibility = View.VISIBLE
                     progressBar.visibility = View.GONE
@@ -193,11 +271,13 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
+        showSkeleton()
         if (savedInstanceState == null) {
             webView.clearCache(true)
             webView.loadUrl(appUrl)
         } else {
             webView.restoreState(savedInstanceState)
+            waitForStreamlitMount()
         }
     }
 
@@ -207,6 +287,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        mainHandler.removeCallbacksAndMessages(null)
+        shimmerAnimator?.cancel()
         webView.destroy()
         super.onDestroy()
     }
